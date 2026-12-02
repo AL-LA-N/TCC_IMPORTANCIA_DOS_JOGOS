@@ -1,0 +1,153 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Jogo da Memória</title>
+
+    <link rel="stylesheet" href="memoriaB.css">
+</head>
+
+<body>
+
+    <main class="container">
+
+        <h1>Jogo da Memória</h1>
+
+        <p class="subtitulo">
+            Encontre todos os pares!
+        </p>
+
+        <div class="status">
+
+            <div>
+                Jogadas:
+                <span id="contador">0</span>
+            </div>
+
+            <div>
+                Tentativas:
+                <span id="tentativas">0</span>/5
+            </div>
+
+            <div>
+                Pontuação:
+                <span id="pontuacao">10000</span>
+            </div>
+
+        </div>
+
+        <div id="tabuleiro"></div>
+
+        <p id="mensagem"></p>
+
+        <button id="voltar">
+            Voltar
+        </button>
+
+    </main>
+
+
+    <!-- ========================= -->
+    <!-- TELA DE STAGE CLEAR -->
+    <!-- ========================= -->
+
+    <div id="telaVitoria" class="tela-final">
+
+        <div class="painel-final">
+
+            <pre class="ascii">
+  ███████╗████████╗ █████╗  ██████╗ ███████╗
+  ██╔════╝╚══██╔══╝██╔══██╗██════╝ ██╔════╝
+  ███████╗   ██║   ███████║██  ███╗█████╗
+  ╚════██║   ██║   ██╔══██║██   ██║██╔══╝
+  ███████║   ██║   ██║  ██║╚██████╔╝███████╗
+  ╚══════╝   ╚═╝   ╚═╝  ╚═╝ ╚═════╝ ╚══════╝
+
+              C L E A R !
+            </pre>
+
+            <h2>STAGE CLEAR</h2>
+
+            <p class="texto-final">
+                Parabéns! Você encontrou todos os pares!
+            </p>
+
+            <div class="resultado">
+
+                <p>
+                    Tentativas:
+                    <strong id="resultadoTentativas">0</strong>/3
+                </p>
+
+                <p>
+                    Pontuação:
+                    <strong id="resultadoPontuacao">10000</strong>
+                </p>
+
+            </div>
+
+            <button id="avancar" class="botao-final">
+                Avançar →
+            </button>
+
+        </div>
+
+    </div>
+
+
+    <!-- ========================= -->
+    <!-- TELA DE GAME OVER -->
+    <!-- ========================= -->
+
+    <div id="telaDerrota" class="tela-final">
+
+        <div class="painel-final derrota">
+
+            <pre class="ascii">
+   ██████╗  █████╗ ███╗   ███╗███████╗
+  ██╔════╝ ██╔══██╗████╗ ████║██╔════╝
+  ██║  ███╗███████║██╔████╔██║█████╗
+  ██║   ██║██╔══██║██║╚██╔╝██║██╔══╝
+  ╚██████╔╝██║  ██║██║ ╚═╝ ██║███████╗
+   ╚═════╝ ╚═╝  ╚═╝╚═╝     ╚═╝╚══════╝
+
+              O V E R
+            </pre>
+
+            <h2>GAME OVER</h2>
+
+            <p class="texto-final">
+                Você atingiu o limite de 3 tentativas!
+            </p>
+
+            <div class="resultado">
+
+                <p>
+                    Tentativas:
+                    <strong id="derrotaTentativas">3</strong>/3
+                </p>
+
+                <p>
+                    Pontuação:
+                    <strong id="derrotaPontuacao">0</strong>
+                </p>
+
+            </div>
+
+            <button id="reiniciar" class="botao-final">
+                Tentar novamente
+            </button>
+
+        </div>
+
+    </div>
+
+
+    <script src="memoriaB.js"></script>
+
+</body>
+
+</html>

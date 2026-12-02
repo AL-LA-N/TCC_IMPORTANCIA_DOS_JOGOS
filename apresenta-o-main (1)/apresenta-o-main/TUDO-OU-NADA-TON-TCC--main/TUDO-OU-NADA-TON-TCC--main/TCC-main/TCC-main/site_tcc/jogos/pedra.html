@@ -1,0 +1,230 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Pedra, Papel e Tesoura</title>
+
+    <link rel="stylesheet" href="pedra.css">
+</head>
+
+<body>
+
+    <!-- ==============================
+         MENU INICIAL
+    =============================== -->
+
+    <section id="menu">
+
+        <h1> </h1>
+
+        <h2>Pedra, Papel e Tesoura</h2>
+
+        <p>Escolha o modo de jogo</p>
+
+        <div class="botoes-menu">
+
+            <button id="modoMultiplayer">
+                 2 Jogadores
+            </button>
+
+            <button id="modoRobo">
+                Contra o Robô
+            </button>
+
+        </div>
+
+        <button id="voltarInicio">
+               Voltar ao site
+        </button>
+
+    </section>
+
+
+    <!-- ==============================
+         JOGO
+    =============================== -->
+
+    <main id="jogo">
+
+        <header>
+
+            <h1> </h1>
+
+            <h2 id="tituloJogo">
+                Pedra, Papel e Tesoura
+            </h2>
+
+            <p id="subtituloJogo">
+                Multiplayer
+            </p>
+
+        </header>
+
+
+        <!-- ==============================
+             JOGADORES
+        =============================== -->
+
+        <section class="jogadores">
+
+
+            <!-- JOGADOR 1 -->
+
+            <div class="jogador">
+
+                <h2> Jogador 1</h2>
+
+                <div class="opcoes">
+
+                    <button class="escolha"
+                        data-jogador="1"
+                        data-escolha="pedra">
+                        
+                    </button>
+
+                    <button class="escolha"
+                        data-jogador="1"
+                        data-escolha="papel">
+                        
+                    </button>
+
+                    <button class="escolha"
+                        data-jogador="1"
+                        data-escolha="tesoura">
+                        
+                    </button>
+
+                </div>
+
+                <p>
+                    Escolha:
+                    <span id="escolhaJogador1">---</span>
+                </p>
+
+            </div>
+
+
+            <!-- VS -->
+
+            <div class="versus">
+                <span>VS</span>
+            </div>
+
+
+            <!-- JOGADOR 2 / ROBÔ -->
+
+            <div class="jogador" id="jogador2">
+
+                <h2 id="nomeJogador2">
+                     Jogador 2
+                </h2>
+
+                <div class="opcoes">
+
+                    <button class="escolha"
+                        data-jogador="2"
+                        data-escolha="pedra">
+                        
+                    </button>
+
+                    <button class="escolha"
+                        data-jogador="2"
+                        data-escolha="papel">
+                        
+                    </button>
+
+                    <button class="escolha"
+                        data-jogador="2"
+                        data-escolha="tesoura">
+                        
+                    </button>
+
+                </div>
+
+                <p>
+                    Escolha:
+                    <span id="escolhaJogador2">---</span>
+                </p>
+
+            </div>
+
+        </section>
+
+
+        <!-- ==============================
+             RESULTADO
+        =============================== -->
+
+        <section class="resultado">
+
+            <h2 id="mensagem">
+                Faça sua escolha!
+            </h2>
+
+
+            <!-- PLACAR -->
+
+            <div class="placar">
+
+                <div>
+
+                    <h3>Jogador 1</h3>
+
+                    <span id="placarJogador1">
+                        0
+                    </span>
+
+                </div>
+
+
+                <div>
+
+                    <h3>Empates</h3>
+
+                    <span id="empates">
+                        0
+                    </span>
+
+                </div>
+
+
+                <div>
+
+                    <h3 id="nomePlacar2">
+                        Jogador 2
+                    </h3>
+
+                    <span id="placarJogador2">
+                        0
+                    </span>
+
+                </div>
+
+            </div>
+
+
+            <!-- BOTÕES -->
+
+            <button id="reiniciar">
+                  Reiniciar Jogo
+            </button>
+
+            <button id="voltarMenu">
+                  Menu
+            </button>
+
+        </section>
+
+    </main>
+
+
+    <!-- JAVASCRIPT -->
+
+    <script src="pedra.js"></script>
+
+</body>
+
+</html>

@@ -1,0 +1,217 @@
+
+<!DOCTYPE html>
+<html lang="pt-BR">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Pedra, Papel e Tesoura</title>
+    <link rel="stylesheet" href="jokenpoB.css">
+</head>
+
+<body>
+
+    <main id="jogo">
+
+        <!-- RODADAS -->
+        <section class="rodadas">
+            <h3>RODADAS</h3>
+
+            <div class="pontos-rodada">
+                <span id="round-1"></span>
+                <span id="round-2"></span>
+                <span id="round-3"></span>
+            </div>
+        </section>
+
+        <!-- JOGADORES -->
+        <section class="jogadores">
+
+            <!-- JOGADOR -->
+            <div class="jogador jogador-esquerda">
+
+                <h2>👤 Jogador 1</h2>
+                <p class="instrucao">Escolha uma carta</p>
+
+                <div class="opcoes">
+
+                    <button class="escolha" data-escolha="pedra">
+                        <span>🪨</span>
+                        <strong>PEDRA</strong>
+                    </button>
+
+                    <button class="escolha" data-escolha="papel">
+                        <span>📄</span>
+                        <strong>PAPEL</strong>
+                    </button>
+
+                    <button class="escolha" data-escolha="tesoura">
+                        <span>✂️</span>
+                        <strong>TESOURA</strong>
+                    </button>
+
+                </div>
+
+                <p class="escolha-texto">
+                    Sua escolha:
+                    <span id="escolhaJogador1">---</span>
+                </p>
+
+            </div>
+
+            <!-- VS -->
+            <div class="versus">VS</div>
+
+            <!-- ROBÔ -->
+            <div class="jogador jogador-direita">
+
+                <h2>🤖 Robô</h2>
+
+                <p class="instrucao" id="instrucaoRobo">
+                    O robô está escolhendo...
+                </p>
+
+                <div class="cartas-robo">
+
+                    <div class="carta-robo" data-robo="pedra">
+                        <span>?</span>
+                    </div>
+
+                    <div class="carta-robo" data-robo="papel">
+                        <span>?</span>
+                    </div>
+
+                    <div class="carta-robo" data-robo="tesoura">
+                        <span>?</span>
+                    </div>
+
+                </div>
+
+                <p class="escolha-texto">
+                    Carta escolhida:
+                    <span id="escolhaJogador2">---</span>
+                </p>
+
+            </div>
+
+        </section>
+
+        <!-- RESULTADO: SEM PLACAR INFERIOR -->
+        <section class="resultado">
+            <h2 id="mensagem">
+                O robô está escolhendo...
+            </h2>
+        </section>
+
+    </main>
+
+    <!-- STAGE CLEAR -->
+    <div id="stageClear" class="tela-final">
+
+        <div class="painel-final">
+
+            <pre class="ascii-titulo">
+╔══════════════════════════════════╗
+║                                  ║
+║          STAGE CLEAR             ║
+║                                  ║
+╚══════════════════════════════════╝
+            </pre>
+
+            <pre class="ascii-desenho">
+       _____________
+      |             |
+      |    ★★★      |
+      |   ★   ★     |
+      |    ★★★      |
+      |             |
+      |_____________|
+
+        VOCÊ VENCEU!
+            </pre>
+
+            <!-- PONTUAÇÃO FINAL MANTIDA -->
+            <div class="resultado-final">
+
+                <p>
+                    JOGADOR:
+                    <strong id="resultadoJogador">0</strong>
+                </p>
+
+                <p>
+                    EMPATES:
+                    <strong id="resultadoEmpates">0</strong>
+                </p>
+
+                <p>
+                    ROBÔ:
+                    <strong id="resultadoRobo">0</strong>
+                </p>
+
+            </div>
+
+            <button id="avancar" class="btn-final">
+                AVANÇAR →
+            </button>
+
+        </div>
+
+    </div>
+
+    <!-- GAME OVER -->
+    <div id="gameOver" class="tela-final">
+
+        <div class="painel-final derrota">
+
+            <pre class="ascii-titulo">
+╔══════════════════════════════════╗
+║                                  ║
+║           GAME OVER              ║
+║                                  ║
+╚══════════════════════════════════╝
+            </pre>
+
+            <pre class="ascii-desenho">
+       _____________
+      |             |
+      |     XXX     |
+      |    X   X    |
+      |     XXX     |
+      |             |
+      |_____________|
+
+        VOCÊ PERDEU!
+            </pre>
+
+            <!-- PONTUAÇÃO FINAL MANTIDA -->
+            <div class="resultado-final">
+
+                <p>
+                    JOGADOR:
+                    <strong id="resultadoDerrotaJogador">0</strong>
+                </p>
+
+                <p>
+                    EMPATES:
+                    <strong id="resultadoDerrotaEmpates">0</strong>
+                </p>
+
+                <p>
+                    ROBÔ:
+                    <strong id="resultadoDerrotaRobo">0</strong>
+                </p>
+
+            </div>
+
+            <button id="tentarNovamente" class="btn-final">
+                TENTAR NOVAMENTE
+            </button>
+
+        </div>
+
+    </div>
+
+    <script src="jokenpoB.js"></script>
+
+</body>
+</html>

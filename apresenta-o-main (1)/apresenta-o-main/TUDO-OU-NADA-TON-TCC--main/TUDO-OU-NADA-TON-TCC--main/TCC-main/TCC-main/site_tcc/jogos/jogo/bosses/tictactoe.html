@@ -1,0 +1,255 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+
+<head>
+
+    <meta charset="UTF-8">
+
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+
+    <link rel="preconnect"
+        href="https://fonts.gstatic.com"
+        crossorigin>
+
+    <link href="https://fonts.googleapis.com/css2?family=Press+Start+2P&display=swap"
+        rel="stylesheet">
+
+    <title>Jogo da Velha</title>
+
+    <link rel="stylesheet" href="tictactoeB.css">
+
+</head>
+
+
+<body>
+<!-- =================================
+     TELA INICIAL
+================================== -->
+
+<div id="telaInicial" class="tela-overlay">
+
+    <div class="caixa-overlay">
+
+        <h1>JOGO DA VELHA</h1>
+
+        <p>VOCÊ ESTÁ PRONTO?</p>
+
+        <p class="texto-inicial">
+            DERROTE O ROBÔ EM 3 RODADAS!
+        </p>
+
+        <button id="btnIniciar" class="botao-overlay">
+            INICIAR JOGO
+        </button>
+
+    </div>
+
+</div>
+
+    <!-- ==============================
+         TÍTULO
+    =============================== -->
+
+    <header>
+
+        <h1 class="game-title">
+            Jogo da Velha
+        </h1>
+
+        <hr>
+
+    </header>
+
+
+    <!-- ==============================
+         RODADAS
+    =============================== -->
+
+    <div class="round-info">
+
+        <div class="round-title">
+            RODADAS
+        </div>
+
+        <div class="round-points">
+
+            <span class="round-point" id="round-1"></span>
+
+            <span class="round-point" id="round-2"></span>
+
+            <span class="round-point" id="round-3"></span>
+
+        </div>
+
+    </div>
+
+
+    <!-- ==============================
+         STATUS
+    =============================== -->
+
+    <h2 id="status">
+
+        Sua vez! Você é o ❌
+
+    </h2>
+
+
+    <!-- ==============================
+         TABULEIRO
+    =============================== -->
+
+    <div id="game-board">
+
+        <div class="game-cell" data-cell-index="0"></div>
+
+        <div class="game-cell" data-cell-index="1"></div>
+
+        <div class="game-cell" data-cell-index="2"></div>
+
+
+        <div class="game-cell" data-cell-index="3"></div>
+
+        <div class="game-cell" data-cell-index="4"></div>
+
+        <div class="game-cell" data-cell-index="5"></div>
+
+
+        <div class="game-cell" data-cell-index="6"></div>
+
+        <div class="game-cell" data-cell-index="7"></div>
+
+        <div class="game-cell" data-cell-index="8"></div>
+
+    </div>
+
+
+    <!-- =================================================
+         TELA STAGE CLEAR
+    ================================================== -->
+
+    <div id="stageClear" class="tela-final">
+
+        <div class="painel-final">
+
+            <pre class="ascii-titulo">
+╔══════════════════════════════════╗
+║          STAGE CLEAR             ║
+╚══════════════════════════════════╝
+            </pre>
+
+
+            <pre class="ascii-desenho">
+       _____________
+      |             |
+      |    ★★★      |
+      |   ★   ★     |
+      |    ★★★      |
+      |             |
+      |_____________|
+
+       VOCÊ VENCEU!
+            </pre>
+
+
+            <div class="resultado-final">
+
+                <p>
+                    SUA PONTUAÇÃO:
+                    <strong id="resultadoJogador">
+                        0
+                    </strong>
+                </p>
+
+
+                <p>
+                    ROBÔ:
+                    <strong id="resultadoRobo">
+                        0
+                    </strong>
+                </p>
+
+            </div>
+
+
+            <button id="avancar" class="btn-final">
+
+                AVANÇAR →
+
+            </button>
+
+        </div>
+
+    </div>
+
+
+    <!-- =================================================
+         TELA GAME OVER
+    ================================================== -->
+
+    <div id="gameOver" class="tela-final">
+
+        <div class="painel-final derrota">
+
+            <pre class="ascii-titulo">
+╔══════════════════════════════════╗
+║           GAME OVER              ║
+╚══════════════════════════════════╝
+            </pre>
+
+
+            <pre class="ascii-desenho">
+       _____________
+      |             |
+      |     XXX     |
+      |    X   X    |
+      |     XXX     |
+      |             |
+      |_____________|
+
+       VOCÊ PERDEU!
+            </pre>
+
+
+            <div class="resultado-final">
+
+                <p>
+                    SUA PONTUAÇÃO:
+                    <strong id="resultadoDerrotaJogador">
+                        0
+                    </strong>
+                </p>
+
+
+                <p>
+                    ROBÔ:
+                    <strong id="resultadoDerrotaRobo">
+                        0
+                    </strong>
+                </p>
+
+            </div>
+
+
+            <button id="tentarNovamente" class="btn-final">
+
+                TENTAR NOVAMENTE
+
+            </button>
+
+        </div>
+
+    </div>
+
+
+    <!-- ==============================
+         JAVASCRIPT
+    =============================== -->
+
+    <script src="tictactoeB.js"></script>
+
+</body>
+
+</html>

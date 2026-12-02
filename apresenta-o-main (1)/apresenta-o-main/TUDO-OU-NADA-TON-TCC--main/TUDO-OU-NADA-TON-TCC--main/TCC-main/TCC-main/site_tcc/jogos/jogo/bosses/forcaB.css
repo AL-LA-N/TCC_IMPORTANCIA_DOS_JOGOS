@@ -1,0 +1,445 @@
+/* =================================================
+   JOGOS EM AÇÃO — JOGO DA FORCA
+   VISUAL ASCII / TERMINAL
+================================================= */
+
+@import url('https://fonts.googleapis.com/css2?family=Press+Start+2P&display=swap');
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    min-height: 100vh;
+    background: #000;
+    color: #fff;
+    font-family: "Courier New", monospace;
+    font-weight: bold;
+    line-height: 1.6;
+    text-align: center;
+    padding: 35px 20px;
+}
+
+body::before {
+    content: "SYSTEM://JOGOS EM AÇÃO";
+    display: block;
+    max-width: 900px;
+    width: 100%;
+    margin: 0 auto 35px;
+    padding-bottom: 10px;
+    text-align: left;
+    font-size: 13px;
+    color: #888;
+    border-bottom: 1px dashed #555;
+}
+
+/* =========================
+   ÁREA DO JOGO
+========================= */
+
+.jogo-oculto {
+    display: none;
+}
+
+#areaJogo {
+    position: relative;
+    z-index: 1;
+}
+
+.TITULO {
+    margin: 15px 0;
+}
+
+/* =========================
+   TELAS INICIAL E FINAL
+========================= */
+
+.tela-overlay {
+    position: fixed;
+    inset: 0;
+    z-index: 10;
+
+    display: flex;
+    justify-content: center;
+    align-items: center;
+
+    padding: 20px;
+    background: rgba(0, 0, 0, 0.96);
+}
+
+.escondido {
+    display: none !important;
+}
+
+.caixa-overlay {
+    width: 100%;
+    max-width: 550px;
+    padding: 40px 25px;
+
+    background: #000;
+    border: 2px solid #00ff66;
+    box-shadow: 0 0 25px rgba(0, 255, 102, 0.2);
+}
+
+.caixa-overlay h1 {
+    color: #00ff66;
+    font-family: "Press Start 2P", monospace;
+    font-size: 22px;
+    line-height: 1.8;
+    margin-bottom: 30px;
+}
+
+.caixa-overlay p {
+    color: #fff;
+    font-size: 17px;
+    margin-bottom: 30px;
+}
+
+.botao-overlay {
+    padding: 16px 20px;
+    background: #000;
+    color: #00ff66;
+    border: 1px solid #00ff66;
+
+    font-family: "Press Start 2P", monospace;
+    font-size: 11px;
+
+    cursor: pointer;
+    transition: 0.2s;
+}
+
+.botao-overlay:hover {
+    background: #00ff66;
+    color: #000;
+    box-shadow: 0 0 20px #00ff66;
+}
+
+#resultadoTitulo.vitoria {
+    color: #00ff66;
+}
+
+#resultadoTitulo.derrota {
+    color: #ff3333;
+    border-color: #ff3333;
+}
+
+/* =========================
+   PALAVRA SECRETA
+========================= */
+
+.palavra-secreta {
+    font-family: "Press Start 2P", monospace;
+    color: #00ff66;
+    font-size: 20px;
+    line-height: 2;
+    overflow-wrap: anywhere;
+    margin: 20px 0;
+}
+
+.instrucoes {
+    color: #888;
+    font-size: 12px;
+    margin-top: 25px;
+}
+
+/* =========================
+   BOTÕES
+========================= */
+
+.botao {
+    display: inline-block;
+    padding: 12px 20px;
+    margin: 8px;
+    background: #000;
+    color: #00ff66;
+    border: 1px solid #00ff66;
+    text-decoration: none;
+    font-family: "Courier New", monospace;
+    font-size: 15px;
+    font-weight: bold;
+    cursor: pointer;
+    transition: 0.2s;
+}
+
+.botao::before {
+    content: "[+] ";
+}
+
+.botao:hover {
+    background: #00ff66;
+    color: #000;
+}
+
+/* =========================
+   TECLAS
+========================= */
+
+.tecla {
+    display: inline-block;
+    min-width: 42px;
+    padding: 8px 10px;
+    margin: 5px;
+    background: #000;
+    color: #fff;
+    border: 1px solid #777;
+    font-family: "Press Start 2P", monospace;
+    font-size: 12px;
+    cursor: pointer;
+    transition: 0.15s;
+}
+
+.tecla:hover {
+    background: #fff;
+    color: #000;
+}
+
+.tecla:disabled {
+    background: #111;
+    color: #555;
+    border-color: #333;
+    cursor: not-allowed;
+}
+
+/* =========================
+   ÁREA DA FORCA
+========================= */
+
+.forca {
+    position: relative;
+    width: 200px;
+    height: 260px;
+    margin: 25px auto;
+    border: 1px dashed #333;
+}
+
+.poste {
+    position: absolute;
+    left: 20px;
+    bottom: 0;
+    width: 4px;
+    height: 220px;
+    background: #fff;
+}
+
+.topo {
+    position: absolute;
+    left: 20px;
+    top: 0;
+    width: 90px;
+    height: 4px;
+    background: #fff;
+}
+
+.corda {
+    position: absolute;
+    left: 105px;
+    top: 0;
+    width: 3px;
+    height: 30px;
+    background: #00ff66;
+}
+
+/* =========================
+   PERSONAGEM
+========================= */
+
+.parte {
+    display: none;
+    position: absolute;
+}
+
+#cabeca {
+    left: 88px;
+    top: 30px;
+    width: 35px;
+    height: 35px;
+    border: 3px solid #ff3333;
+    border-radius: 50%;
+}
+
+#corpo {
+    left: 104px;
+    top: 68px;
+    width: 3px;
+    height: 60px;
+    background: #ff3333;
+}
+
+#bracoE {
+    left: 84px;
+    top: 82px;
+    width: 25px;
+    height: 3px;
+    background: #ff3333;
+    transform: rotate(-35deg);
+}
+
+#bracoD {
+    left: 104px;
+    top: 82px;
+    width: 25px;
+    height: 3px;
+    background: #ff3333;
+    transform: rotate(35deg);
+}
+
+#pernaE {
+    left: 84px;
+    top: 140px;
+    width: 25px;
+    height: 3px;
+    background: #ff3333;
+    transform: rotate(-45deg);
+}
+
+#pernaD {
+    left: 104px;
+    top: 140px;
+    width: 25px;
+    height: 3px;
+    background: #ff3333;
+    transform: rotate(45deg);
+}
+
+/* =========================
+   FUNDO ANIMADO
+========================= */
+
+.fundo {
+    position: fixed;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    overflow: hidden;
+    pointer-events: none;
+    z-index: -1;
+}
+
+.cubo {
+    position: absolute;
+    width: 18px;
+    height: 18px;
+    background: transparent;
+    border: 1px solid #00ff66;
+    animation: cair 8s linear infinite;
+    opacity: 0.2;
+}
+
+.cubo:nth-child(1) {
+    left: 5%;
+    animation-delay: 0s;
+}
+
+.cubo:nth-child(2) {
+    left: 20%;
+    animation-delay: -2s;
+}
+
+.cubo:nth-child(3) {
+    left: 40%;
+    animation-delay: -1s;
+}
+
+.cubo:nth-child(4) {
+    left: 60%;
+    animation-delay: -4s;
+}
+
+.cubo:nth-child(5) {
+    left: 80%;
+    animation-delay: -3s;
+}
+
+.cubo:nth-child(6) {
+    left: 95%;
+    animation-delay: -5s;
+}
+
+@keyframes cair {
+    0% {
+        transform: translateY(-90px) rotate(0deg);
+    }
+
+    100% {
+        transform: translateY(110vh) rotate(360deg);
+    }
+}
+
+/* =========================
+   ACESSIBILIDADE
+========================= */
+
+button:focus-visible,
+a:focus-visible {
+    outline: 2px dashed #fff;
+    outline-offset: 4px;
+}
+
+/* =========================
+   CELULAR
+========================= */
+
+@media (max-width: 520px) {
+    body {
+        padding: 75px 12px 30px;
+    }
+
+    body::before {
+        font-size: 10px;
+        margin-bottom: 25px;
+    }
+
+    .palavra-secreta {
+        font-size: 14px;
+    }
+
+    .botao {
+        padding: 10px 14px;
+        font-size: 13px;
+    }
+
+    .tecla {
+        min-width: 35px;
+        padding: 8px;
+        margin: 3px;
+        font-size: 10px;
+    }
+
+    .forca {
+        transform: scale(0.9);
+        transform-origin: top center;
+        margin-bottom: 5px;
+    }
+
+    .caixa-overlay {
+        padding: 30px 15px;
+    }
+
+    .caixa-overlay h1 {
+        font-size: 16px;
+    }
+
+    .caixa-overlay p {
+        font-size: 14px;
+    }
+
+    .botao-overlay {
+        font-size: 9px;
+        padding: 14px 12px;
+    }
+}
+
+/* =========================
+   REDUZIR ANIMAÇÕES
+========================= */
+
+@media (prefers-reduced-motion: reduce) {
+    *,
+    *::before,
+    *::after {
+        animation: none !important;
+        transition: none !important;
+    }
+}

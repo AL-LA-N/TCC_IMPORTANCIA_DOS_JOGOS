@@ -1,0 +1,57 @@
+
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Resultado - Jogos em Ação</title>
+
+    <link rel="stylesheet" href="resultado.css">
+
+    <link href="https://fonts.googleapis.com/css2?family=Press+Start+2P&display=swap" rel="stylesheet">
+</head>
+<body>
+
+    <main class="terminal">
+
+        <h1>JOGOS EM AÇÃO</h1>
+
+        <p class="subtitulo">SYSTEM:// CAMPANHA FINALIZADA</p>
+
+        <div class="linha"></div>
+
+        <h2>RESULTADO FINAL</h2>
+
+        <p id="mensagem">PROCESSANDO RESULTADO...</p>
+
+        <div class="pontuacao-box">
+            <p>PONTUAÇÃO TOTAL</p>
+            <span id="pontuacao">0</span>
+        </div>
+
+        <div class="progresso">
+            <p>FASES CONCLUÍDAS</p>
+            <span id="fases">0 / 5</span>
+        </div>
+
+        <div class="linha"></div>
+
+        <p class="frase">
+            O DESAFIO TERMINOU.<br>
+            MAS A JORNADA CONTINUA.
+        </p>
+
+        <div class="botoes">
+            <button onclick="voltarInicio()">[ VOLTAR AO INÍCIO ]</button>
+
+            <button onclick="compartilharResultado()">[ COMPARTILHAR ]</button>
+        </div>
+
+        <p class="rodape">SYSTEM:// JOGOS EM AÇÃO © 2026</p>
+
+    </main>
+
+    <script src="resultado.js"></script>
+</body>
+</html>

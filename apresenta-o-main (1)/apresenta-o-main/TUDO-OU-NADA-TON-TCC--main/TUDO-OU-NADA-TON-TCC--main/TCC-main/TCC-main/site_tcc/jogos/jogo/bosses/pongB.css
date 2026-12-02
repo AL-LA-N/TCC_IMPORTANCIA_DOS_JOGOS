@@ -1,0 +1,485 @@
+
+/* ==========================================
+   JOGOS EM AÇÃO — ARCADE ASCII
+========================================== */
+
+/* =========================
+   CONFIGURAÇÃO GERAL
+========================= */
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+:root {
+    --fundo: #000000;
+    --painel: #080808;
+    --texto: #ffffff;
+    --secundario: #aaaaaa;
+    --borda: #777777;
+    --verde: #00ff66;
+    --vermelho: #ff3333;
+}
+
+body {
+    min-height: 100vh;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    flex-direction: column;
+    background: var(--fundo);
+    font-family: "Courier New", monospace;
+    color: var(--texto);
+    overflow-x: hidden;
+}
+
+/* =========================
+   ÁREA DO JOGO
+========================= */
+
+#areaJogo {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    width: 100%;
+    padding: 20px;
+}
+
+#areaJogo::before {
+    content: "> SYSTEM:// JOGOS EM AÇÃO";
+    color: var(--verde);
+    font-size: 16px;
+    font-weight: bold;
+    margin-bottom: 20px;
+    text-align: center;
+}
+
+canvas {
+    display: block;
+    max-width: 95vw;
+    max-height: 80vh;
+    border: 2px solid var(--borda);
+    border-radius: 0;
+    background: #000000;
+    box-shadow: none;
+}
+
+.controles {
+    font-family: "Courier New", monospace;
+    font-size: 15px;
+    color: var(--secundario);
+    margin-top: 15px;
+    margin-bottom: 0;
+    text-align: center;
+    line-height: 1.8;
+}
+
+.controles::before {
+    content: "[ CONTROLES ] ";
+    color: var(--verde);
+}
+
+/* =========================
+   TELA FINAL
+========================= */
+
+.tela-final {
+    position: fixed;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    background: rgba(0, 0, 0, 0.96);
+    display: none;
+    justify-content: center;
+    align-items: center;
+    padding: 20px;
+    z-index: 1000;
+    overflow-y: auto;
+}
+
+/* =========================
+   PAINEL FINAL
+========================= */
+
+.painel-final {
+    position: relative;
+    width: 900px;
+    max-width: 95vw;
+    min-height: 620px;
+    background: #000000;
+    border: 2px solid var(--verde);
+    border-radius: 0;
+    box-shadow: 0 0 25px #00ff6622;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    padding: 30px 25px;
+}
+
+.painel-final::before {
+    content: "+------------------------------------------+";
+    display: block;
+    width: 100%;
+    color: var(--verde);
+    font-family: "Courier New", monospace;
+    font-size: 16px;
+    text-align: center;
+    white-space: nowrap;
+    overflow: hidden;
+    margin-bottom: 20px;
+}
+
+.painel-final::after {
+    content: "+------------------------------------------+";
+    display: block;
+    width: 100%;
+    color: var(--verde);
+    font-family: "Courier New", monospace;
+    font-size: 16px;
+    text-align: center;
+    white-space: nowrap;
+    overflow: hidden;
+    margin-top: 25px;
+}
+
+/* =========================
+   DESENHO ASCII
+========================= */
+
+.ascii {
+    margin: 0;
+    color: var(--verde);
+    font-family: "Courier New", monospace;
+    font-size: 14px;
+    line-height: 1.15;
+    font-weight: bold;
+    text-align: center;
+    white-space: pre;
+    overflow-x: auto;
+    max-width: 100%;
+    text-shadow: none;
+}
+
+/* =========================
+   TÍTULO FINAL
+========================= */
+
+.painel-final h2 {
+    margin: 25px 0 15px;
+    color: var(--texto);
+    font-family: "Courier New", monospace;
+    font-size: 42px;
+    font-weight: bold;
+    letter-spacing: 3px;
+    text-align: center;
+    overflow-wrap: anywhere;
+}
+
+.painel-final h2::before {
+    content: "> ";
+    color: var(--verde);
+}
+
+/* =========================
+   TEXTO FINAL
+========================= */
+
+.texto-final {
+    margin: 0 0 28px;
+    color: var(--secundario);
+    font-size: 18px;
+    text-align: center;
+    line-height: 1.6;
+}
+
+/* =========================
+   CAIXA DE RESULTADO
+========================= */
+
+.resultado {
+    width: 420px;
+    max-width: 100%;
+    background: #000000;
+    border: 1px solid var(--borda);
+    border-radius: 0;
+    padding: 18px 20px;
+    text-align: center;
+    box-shadow: none;
+}
+
+.resultado::before {
+    content: "SYSTEM:// RESULTADO";
+    display: block;
+    color: var(--secundario);
+    font-size: 13px;
+    margin-bottom: 15px;
+}
+
+.resultado p {
+    margin: 10px 0;
+    color: var(--texto);
+    font-size: 18px;
+    overflow-wrap: anywhere;
+}
+
+.resultado strong {
+    color: var(--verde);
+    font-size: 22px;
+    font-weight: bold;
+}
+
+/* =========================
+   BOTÕES
+========================= */
+
+.botoes-final {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    gap: 15px;
+    margin-top: 30px;
+    flex-wrap: wrap;
+}
+
+.botao-final {
+    width: 190px;
+    min-height: 55px;
+    padding: 12px;
+    border: 2px solid var(--verde);
+    border-radius: 0;
+    background: #000000;
+    color: var(--verde);
+    font-family: "Courier New", monospace;
+    font-size: 15px;
+    font-weight: bold;
+    cursor: pointer;
+    transition: background 0.2s, color 0.2s;
+}
+
+.botao-final::before {
+    content: "> ";
+}
+
+.botao-final:hover {
+    background: var(--verde);
+    color: #000000;
+    transform: none;
+}
+
+/* =========================
+   BOTÃO VOLTAR
+========================= */
+
+.botao-voltar {
+    border-color: var(--borda);
+    background: #000000;
+    color: var(--texto);
+}
+
+.botao-voltar::before {
+    content: "< ";
+    color: var(--secundario);
+}
+
+.botao-voltar:hover {
+    background: var(--texto);
+    border-color: var(--texto);
+    color: #000000;
+}
+
+/* =========================
+   GAME OVER
+========================= */
+
+.painel-final.derrota {
+    border-color: var(--vermelho);
+    box-shadow: 0 0 25px #ff333322;
+}
+
+.painel-final.derrota::before,
+.painel-final.derrota::after {
+    color: var(--vermelho);
+}
+
+.painel-final.derrota h2::before {
+    color: var(--vermelho);
+}
+
+.painel-final.derrota .ascii {
+    color: var(--vermelho);
+    text-shadow: none;
+}
+
+.painel-final.derrota .resultado {
+    border-color: var(--vermelho);
+}
+
+.painel-final.derrota .resultado strong {
+    color: var(--vermelho);
+}
+
+.painel-final.derrota .botao-final:not(.botao-voltar) {
+    border-color: var(--vermelho);
+    color: var(--vermelho);
+}
+
+.painel-final.derrota .botao-final:not(.botao-voltar):hover {
+    background: var(--vermelho);
+    color: #000000;
+}
+
+/* =========================
+   TIME UP
+========================= */
+
+#telaTempo .painel-final {
+    border-color: var(--vermelho);
+    box-shadow: 0 0 25px #ff333322;
+}
+
+#telaTempo .painel-final::before,
+#telaTempo .painel-final::after {
+    color: var(--vermelho);
+}
+
+#telaTempo .ascii {
+    color: var(--vermelho);
+    text-shadow: none;
+}
+
+#telaTempo .painel-final h2::before {
+    color: var(--vermelho);
+}
+
+#telaTempo .resultado {
+    border-color: var(--vermelho);
+}
+
+#telaTempo .resultado strong {
+    color: var(--vermelho);
+}
+
+#telaTempo .botao-final:not(.botao-voltar) {
+    border-color: var(--vermelho);
+    color: var(--vermelho);
+}
+
+#telaTempo .botao-final:not(.botao-voltar):hover {
+    background: var(--vermelho);
+    color: #000000;
+}
+
+/* =========================
+   RESPONSIVIDADE
+========================= */
+
+@media (max-width: 900px) {
+    .painel-final {
+        min-height: 0;
+        padding: 25px 18px;
+    }
+
+    .ascii {
+        font-size: 11px;
+    }
+
+    .painel-final h2 {
+        font-size: 34px;
+    }
+
+    .texto-final {
+        font-size: 17px;
+    }
+
+    .resultado {
+        width: 380px;
+    }
+
+    .resultado p {
+        font-size: 17px;
+    }
+
+    .botao-final {
+        width: 170px;
+        min-height: 50px;
+        font-size: 14px;
+    }
+}
+
+/* =========================
+   CELULAR
+========================= */
+
+@media (max-width: 600px) {
+    #areaJogo {
+        padding: 10px;
+    }
+
+    #areaJogo::before {
+        font-size: 12px;
+    }
+
+    .controles {
+        font-size: 12px;
+    }
+
+    .tela-final {
+        padding: 10px;
+    }
+
+    .painel-final {
+        width: 100%;
+        max-width: 100%;
+        padding: 20px 10px;
+    }
+
+    .painel-final::before,
+    .painel-final::after {
+        font-size: 9px;
+    }
+
+    .ascii {
+        font-size: 7px;
+        line-height: 1.2;
+    }
+
+    .painel-final h2 {
+        font-size: 25px;
+        letter-spacing: 1px;
+        margin-top: 20px;
+    }
+
+    .texto-final {
+        font-size: 14px;
+        margin-bottom: 20px;
+    }
+
+    .resultado {
+        width: 100%;
+        padding: 15px 10px;
+    }
+
+    .resultado p {
+        font-size: 14px;
+    }
+
+    .resultado strong {
+        font-size: 18px;
+    }
+
+    .botoes-final {
+        flex-direction: column;
+        gap: 10px;
+        margin-top: 25px;
+        width: 100%;
+    }
+
+    .botao-final {
+        width: 190px;
+        min-height: 48px;
+        font-size: 13px;
+    }
+}

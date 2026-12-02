@@ -1,0 +1,133 @@
+
+<!DOCTYPE html>
+<html lang="pt-BR">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+
+    <link
+        href="https://fonts.googleapis.com/css2?family=Press+Start+2P&display=swap"
+        rel="stylesheet"
+    >
+
+    <title>Fase 2 - Jogos em Ação</title>
+
+    <link rel="stylesheet" href="quiz.css">
+</head>
+
+<body>
+
+    <!-- NAVBAR -->
+    <nav class="navbar">
+        <div class="logo">JOGOS EM AÇÃO</div>
+    </nav>
+
+    <!-- CONTEÚDO -->
+    <main class="app">
+
+        <h1>FASE 2</h1>
+
+        <!-- CRONÔMETRO: MESMO ESTILO DA FASE 1 -->
+        <section id="painel-tempo" class="painel-tempo">
+
+            <div class="tempo-cabecalho">
+                SYSTEM:// CONTAGEM REGRESSIVA
+            </div>
+
+            <div id="cronometro">01:00</div>
+
+            <div class="barra-tempo">
+                <div id="barra-tempo-preenchimento"></div>
+            </div>
+
+            <div class="tempo-legenda">
+                ERRO = -5 SEGUNDOS // SOBREVIVA ATÉ O FINAL
+            </div>
+
+        </section>
+
+        <!-- QUIZ -->
+        <section class="quiz">
+
+            <div class="progresso">
+                PERGUNTA
+                <span id="numero-pergunta">1</span>
+                DE
+                <span>3</span>
+            </div>
+
+            <div id="questao">
+                O que aconteceu com os jogos ao longo dos anos?
+            </div>
+
+            <div class="tentativas">
+                Tentativas:
+                <span id="tentativas">2</span>
+            </div>
+
+            <div class="respostas">
+
+                <button class="btn">Resposta 1</button>
+                <button class="btn">Resposta 2</button>
+                <button class="btn">Resposta 3</button>
+                <button class="btn">Resposta 4</button>
+
+            </div>
+
+            <div id="mensagem"></div>
+
+            <div class="pontuacao">
+                Pontuação:
+                <span id="pontuacao">0</span>
+            </div>
+
+            <!-- FUNDO ANIMADO -->
+            <div class="fundo">
+                <div class="cubo"></div>
+                <div class="cubo"></div>
+                <div class="cubo"></div>
+                <div class="cubo"></div>
+                <div class="cubo"></div>
+                <div class="cubo"></div>
+            </div>
+
+        </section>
+
+    </main>
+
+    <!-- MÚSICA -->
+    <audio id="musicaFundo" loop preload="auto">
+        <source src="../music/TICTACTOC.mp3" type="audio/mpeg">
+    </audio>
+
+    <!-- TELA GAME OVER -->
+    <div id="fim-tempo" class="fim-tempo" hidden>
+
+        <div class="game-over-caixa">
+
+            <div class="game-over-alerta">
+                SYSTEM:// FALHA CRÍTICA
+            </div>
+
+            <h2>GAME OVER</h2>
+
+            <p>O TEMPO ACABOU.</p>
+
+            <p>VOCÊ NÃO CONSEGUIU COMPLETAR A FASE.</p>
+
+            <button id="tentar-novamente">
+                [ TENTAR NOVAMENTE ]
+            </button>
+
+        </div>
+
+    </div>
+
+    <script src="TWO.js"></script>
+
+</body>
+</html>

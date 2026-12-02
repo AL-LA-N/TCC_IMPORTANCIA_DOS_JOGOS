@@ -1,0 +1,766 @@
+
+/* =================================================
+   JOGOS EM AÇÃO — JOGO DA VELHA
+   VISUAL ASCII / TERMINAL
+================================================= */
+
+@import url('https://fonts.googleapis.com/css2?family=Press+Start+2P&display=swap');
+
+/* =========================
+   CONFIGURAÇÃO GERAL
+========================= */
+
+* {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+}
+
+body {
+    min-height: 100vh;
+    background: #000;
+    color: #fff;
+    font-family: "Courier New", monospace;
+    font-weight: bold;
+    text-align: center;
+
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+
+    padding: 40px 20px;
+}
+
+/* EFEITO DE TERMINAL */
+
+body::before {
+    content: "SYSTEM://JOGOS EM AÇÃO";
+    display: block;
+    width: 100%;
+    max-width: 800px;
+
+    color: #888;
+    font-size: 13px;
+    text-align: left;
+
+    margin-bottom: 30px;
+    padding-bottom: 10px;
+
+    border-bottom: 1px dashed #555;
+}
+
+/* =========================
+   TÍTULO
+========================= */
+
+.game-title {
+    font-family: "Press Start 2P", monospace;
+    font-size: 28px;
+    font-style: normal;
+    line-height: 1.6;
+
+    color: #fff;
+    margin-bottom: 15px;
+
+    text-shadow: 3px 3px 0 #444;
+}
+
+hr {
+    width: 450px;
+    max-width: 90vw;
+
+    border: none;
+    border-top: 2px dashed #777;
+
+    margin-bottom: 25px;
+}
+
+/* =========================
+   RODADAS
+========================= */
+
+.round-info {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+
+    margin-bottom: 12px;
+    padding: 15px 25px;
+
+    border: 1px dashed #777;
+    background: #080808;
+}
+
+.round-title {
+    font-size: 15px;
+    font-weight: bold;
+    letter-spacing: 2px;
+
+    color: #fff;
+    margin-bottom: 12px;
+}
+
+.round-title::before {
+    content: "[ ";
+    color: #777;
+}
+
+.round-title::after {
+    content: " ]";
+    color: #777;
+}
+
+.round-points {
+    display: flex;
+    justify-content: center;
+    gap: 15px;
+
+    min-height: 22px;
+}
+
+/* Indicadores das rodadas */
+
+.round-point {
+    display: block;
+    width: 22px;
+    height: 22px;
+
+    background: #111;
+    border: 2px solid #666;
+
+    border-radius: 0;
+    opacity: 1;
+
+    transition:
+        background 0.2s ease,
+        transform 0.2s ease;
+}
+
+/* =========================
+   VITÓRIA DO JOGADOR
+========================= */
+
+.round-point.player-win {
+    background: #00ff66;
+    border-color: #00ff66;
+
+    box-shadow: 0 0 8px #00ff6680;
+    transform: scale(1.1);
+}
+
+/* =========================
+   VITÓRIA DO ROBÔ
+========================= */
+
+.round-point.robot-win {
+    background: #ff3333;
+    border-color: #ff3333;
+
+    box-shadow: 0 0 8px #ff333380;
+    transform: scale(1.1);
+}
+
+/* =========================
+   STATUS
+========================= */
+
+#status {
+    min-height: 30px;
+    margin: 15px 0 20px;
+
+    font-family: "Courier New", monospace;
+    font-size: 18px;
+    font-style: normal;
+    font-weight: bold;
+
+    color: #fff;
+}
+
+#status::before {
+    content: "> ";
+    color: #00ff66;
+}
+
+/* =========================
+   TABULEIRO ASCII
+========================= */
+
+#game-board {
+    width: 450px;
+    height: 450px;
+
+    background: #000;
+    border: 3px solid #888;
+    border-radius: 0;
+
+    display: grid;
+
+    grid-template-columns: repeat(3, 1fr);
+    grid-template-rows: repeat(3, 1fr);
+
+    box-shadow: none;
+    overflow: hidden;
+
+    position: relative;
+}
+
+/* =========================
+   CASAS
+========================= */
+
+.game-cell {
+    position: relative;
+
+    border: 1px dashed #555;
+
+    display: flex;
+    justify-content: center;
+    align-items: center;
+
+    background: #000;
+    color: #fff;
+
+    font-family: "Courier New", monospace;
+    font-size: 85px;
+    font-weight: bold;
+
+    cursor: pointer;
+
+    transition:
+        background 0.15s ease,
+        color 0.15s ease;
+}
+
+.game-cell:hover {
+    background: #171717;
+    transform: none;
+}
+
+.game-cell:active {
+    background: #292929;
+    transform: none;
+}
+
+/* =========================
+   X — JOGADOR
+========================= */
+
+.x {
+    color: #ff3333;
+
+    text-shadow: none;
+    animation: aparecer 0.2s steps(3);
+}
+
+/* =========================
+   O — ROBÔ
+========================= */
+
+.o {
+    color: #00aaff;
+
+    text-shadow: none;
+    animation: aparecer 0.2s steps(3);
+}
+
+/* =========================
+   X VENCEDOR
+========================= */
+
+.winning-x {
+    background: #300000;
+    color: #ff3333;
+
+    outline: 2px solid #ff3333;
+    outline-offset: -5px;
+
+    animation: vencedor 0.5s steps(2) infinite alternate;
+}
+
+/* =========================
+   O VENCEDOR
+========================= */
+
+.winning-o {
+    background: #001a30;
+    color: #00aaff;
+
+    outline: 2px solid #00aaff;
+    outline-offset: -5px;
+
+    animation: vencedor 0.5s steps(2) infinite alternate;
+}
+
+/* =========================
+   ANIMAÇÃO DE ENTRADA
+========================= */
+
+@keyframes aparecer {
+    from {
+        opacity: 0;
+    }
+
+    to {
+        opacity: 1;
+    }
+}
+
+/* =========================
+   ANIMAÇÃO DO VENCEDOR
+========================= */
+
+@keyframes vencedor {
+    from {
+        filter: brightness(0.7);
+    }
+
+    to {
+        filter: brightness(1.5);
+    }
+}
+
+/* =================================================
+   TELAS FINAIS
+================================================= */
+
+.tela-final {
+    position: fixed;
+    inset: 0;
+
+    width: 100%;
+    min-height: 100vh;
+
+    background: rgba(0, 0, 0, 0.96);
+
+    display: none;
+    justify-content: center;
+    align-items: center;
+
+    padding: 20px;
+    overflow-y: auto;
+
+    z-index: 9999;
+}
+
+/* =========================
+   PAINEL FINAL
+========================= */
+
+.painel-final {
+    position: relative;
+
+    width: 90%;
+    max-width: 700px;
+    min-height: 480px;
+
+    padding: 30px 25px 85px;
+
+    background: #000;
+    color: #fff;
+
+    border: 2px solid #00ff66;
+    border-radius: 0;
+
+    box-shadow: none;
+    text-align: center;
+}
+
+/* Bordas ASCII */
+
+.painel-final::before {
+    content: "+------------------------------------------+";
+
+    display: block;
+    overflow: hidden;
+    white-space: nowrap;
+
+    color: #777;
+    font-family: "Courier New", monospace;
+    font-size: 13px;
+
+    margin-bottom: 25px;
+}
+
+/* =========================
+   TÍTULO ASCII
+========================= */
+
+.ascii-titulo {
+    font-family: "Courier New", monospace;
+    font-size: 18px;
+    line-height: 1.5;
+
+    color: #00ff66;
+    font-weight: bold;
+
+    margin-bottom: 25px;
+    overflow-x: auto;
+    white-space: pre;
+}
+
+/* =========================
+   DESENHO ASCII
+========================= */
+
+.ascii-desenho {
+    font-family: "Courier New", monospace;
+    font-size: 17px;
+    line-height: 1.4;
+
+    color: #fff;
+
+    margin-bottom: 25px;
+    white-space: pre;
+    overflow-x: auto;
+}
+
+/* =========================
+   RESULTADO
+========================= */
+
+.resultado-final {
+    background: #000;
+
+    border: 1px dashed #777;
+    border-radius: 0;
+
+    width: 320px;
+    max-width: 100%;
+
+    margin: 0 auto;
+    padding: 15px;
+}
+
+.resultado-final::before {
+    content: "[ RESULTADO ]";
+
+    display: block;
+
+    font-family: "Courier New", monospace;
+    font-size: 13px;
+    color: #aaa;
+
+    margin-bottom: 15px;
+}
+
+.resultado-final p {
+    font-family: "Courier New", monospace;
+    font-size: 14px;
+    font-weight: bold;
+
+    line-height: 1.8;
+    margin: 10px 0;
+}
+
+.resultado-final strong {
+    color: #00ff66;
+    font-size: 18px;
+}
+
+/* =========================
+   BOTÃO FINAL
+========================= */
+
+.btn-final {
+    position: absolute;
+    right: 25px;
+    bottom: 25px;
+
+    padding: 12px 18px;
+
+    border: 1px solid #00ff66;
+    border-radius: 0;
+
+    background: #000;
+    color: #00ff66;
+
+    font-family: "Courier New", monospace;
+    font-size: 14px;
+    font-weight: bold;
+
+    cursor: pointer;
+    transition: 0.15s;
+}
+
+.btn-final::before {
+    content: "[+] ";
+}
+
+.btn-final:hover {
+    background: #00ff66;
+    color: #000;
+
+    transform: none;
+}
+
+/* =================================================
+   GAME OVER
+================================================= */
+
+.painel-final.derrota {
+    border-color: #ff3333;
+    box-shadow: none;
+}
+
+.derrota .ascii-titulo {
+    color: #ff3333;
+}
+
+.derrota .resultado-final {
+    border-color: #773333;
+}
+
+.derrota .resultado-final strong {
+    color: #ff3333;
+}
+
+.derrota .btn-final {
+    background: #000;
+    color: #ff3333;
+    border-color: #ff3333;
+}
+
+.derrota .btn-final::before {
+    content: "[X] ";
+}
+
+.derrota .btn-final:hover {
+    background: #ff3333;
+    color: #000;
+}
+
+/* =================================================
+   ACESSIBILIDADE
+================================================= */
+
+.game-cell:focus-visible,
+.btn-final:focus-visible {
+    outline: 2px dashed #fff;
+    outline-offset: 4px;
+}
+
+/* =================================================
+   CELULAR
+================================================= */
+
+@media (max-width: 520px) {
+    body {
+        padding: 25px 10px;
+    }
+
+    body::before {
+        font-size: 10px;
+        margin-bottom: 25px;
+    }
+
+    .game-title {
+        font-size: 19px;
+        line-height: 1.8;
+    }
+
+    hr {
+        width: 85%;
+    }
+
+    .round-info {
+        max-width: 95%;
+        padding: 12px 15px;
+    }
+
+    .round-title {
+        font-size: 11px;
+    }
+
+    .round-points {
+        gap: 12px;
+    }
+
+    .round-point {
+        width: 17px;
+        height: 17px;
+    }
+
+    #status {
+        font-size: 14px;
+        line-height: 1.6;
+    }
+
+    #game-board {
+        width: 90vw;
+        height: 90vw;
+
+        max-width: 400px;
+        max-height: 400px;
+
+        border-width: 2px;
+    }
+
+    .game-cell {
+        font-size: 20vw;
+        border-width: 1px;
+    }
+
+    .painel-final {
+        width: 100%;
+        min-height: 0;
+
+        padding: 25px 15px;
+        padding-bottom: 25px;
+    }
+
+    .painel-final::before {
+        font-size: 9px;
+        margin-bottom: 20px;
+    }
+
+    .ascii-titulo {
+        font-size: 10px;
+        line-height: 1.5;
+    }
+
+    .ascii-desenho {
+        font-size: 11px;
+        line-height: 1.4;
+    }
+
+    .resultado-final {
+        width: 100%;
+        padding: 12px;
+    }
+
+    .resultado-final p {
+        font-size: 12px;
+        overflow-wrap: anywhere;
+    }
+
+    .resultado-final strong {
+        font-size: 14px;
+    }
+
+    .btn-final {
+        position: static;
+        display: block;
+
+        width: 100%;
+        margin-top: 25px;
+
+        font-size: 12px;
+    }
+}
+
+/* =========================
+   REDUZIR ANIMAÇÕES
+========================= */
+
+@media (prefers-reduced-motion: reduce) {
+    *,
+    *::before,
+    *::after {
+        animation: none !important;
+        transition: none !important;
+    }
+}
+
+/* =================================
+   TELA INICIAL
+================================= */
+
+.tela-overlay {
+    position: fixed;
+    inset: 0;
+    z-index: 10000;
+
+    display: flex;
+    justify-content: center;
+    align-items: center;
+
+    padding: 20px;
+
+    background: rgba(0, 0, 0, 0.96);
+}
+
+.escondido {
+    display: none !important;
+}
+
+.caixa-overlay {
+    width: 100%;
+    max-width: 550px;
+
+    padding: 40px 25px;
+
+    background: #000;
+    border: 2px solid #00ff66;
+
+    box-shadow: 0 0 25px rgba(0, 255, 102, 0.2);
+}
+
+.caixa-overlay h1 {
+    color: #00ff66;
+
+    font-family: "Press Start 2P", monospace;
+    font-size: 22px;
+    line-height: 1.8;
+
+    margin-bottom: 30px;
+}
+
+.caixa-overlay p {
+    color: #fff;
+    font-size: 17px;
+
+    margin-bottom: 25px;
+}
+
+.texto-inicial {
+    color: #888 !important;
+    font-size: 13px !important;
+}
+
+.botao-overlay {
+    padding: 16px 20px;
+
+    background: #000;
+    color: #00ff66;
+
+    border: 1px solid #00ff66;
+
+    font-family: "Press Start 2P", monospace;
+    font-size: 11px;
+
+    cursor: pointer;
+    transition: 0.2s;
+}
+
+.botao-overlay:hover {
+    background: #00ff66;
+    color: #000;
+
+    box-shadow: 0 0 20px #00ff66;
+}
+
+/* =================================
+   RESPONSIVIDADE
+================================= */
+
+@media (max-width: 520px) {
+
+    .caixa-overlay {
+        padding: 30px 15px;
+    }
+
+    .caixa-overlay h1 {
+        font-size: 16px;
+    }
+
+    .caixa-overlay p {
+        font-size: 14px;
+    }
+
+    .botao-overlay {
+        font-size: 9px;
+        padding: 14px;
+    }
+
+}
+

@@ -1,0 +1,54 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Jogo da Memória</title>
+
+    <link rel="stylesheet" href="memoria.css">
+</head>
+
+<body>
+
+    <button class="botaovl" onclick="window.location.href='../index.html'">
+        ← Voltar
+    </button>
+
+    <main class="container">
+
+        <h1>  Jogo da Memória</h1>
+
+        <p class="subtitulo">
+            Encontre todos os pares!
+        </p>
+
+        <h3>
+            Jogadas: <span id="contador">0</span>
+        </h3>
+
+        <div id="tabuleiro"></div>
+
+        <p id="mensagem"></p>
+
+        <button id="voltar">
+              Reiniciar Jogo
+        </button>
+
+    </main>
+
+    <div class="fundo">
+        <div class="cubo"></div>
+        <div class="cubo"></div>
+        <div class="cubo"></div>
+        <div class="cubo"></div>
+        <div class="cubo"></div>
+        <div class="cubo"></div>
+    </div>
+
+    <script src="memoria.js"></script>
+
+</body>
+
+</html>

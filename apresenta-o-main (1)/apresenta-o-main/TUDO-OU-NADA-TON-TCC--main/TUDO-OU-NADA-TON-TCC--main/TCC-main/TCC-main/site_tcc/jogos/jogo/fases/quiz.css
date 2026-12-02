@@ -1,0 +1,638 @@
+
+/* =========================================
+   VARIÁVEIS
+========================================= */
+
+:root {
+    --bg-color: #000000;
+    --text-color: #ffffff;
+    --correct: #00ff66;
+    --wrong: #ff3333;
+    --border: #777777;
+}
+
+/* =========================================
+   RESET
+========================================= */
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    font-family: "Press Start 2P", system-ui, sans-serif;
+    font-weight: 400;
+}
+
+[hidden] {
+    display: none !important;
+}
+
+/* =========================================
+   BODY
+========================================= */
+
+body {
+    min-height: 100vh;
+    overflow-x: hidden;
+    background: var(--bg-color);
+    color: var(--text-color);
+}
+
+body::before {
+    content:
+        " .       .       *       .       .       *       . \A"
+        "       *       .       .       *       .       .   \A"
+        " .       .       .       *       .       *       . \A"
+        "       .       *       .       .       .       *   \A"
+        " .       *       .       .       *       .       . ";
+
+    position: fixed;
+    inset: 0;
+    z-index: -1;
+    color: #222222;
+    font-size: 8px;
+    line-height: 4;
+    white-space: pre;
+    pointer-events: none;
+}
+
+/* =========================================
+   NAVBAR
+========================================= */
+
+.navbar {
+    position: sticky;
+    top: 0;
+    z-index: 10;
+    display: flex;
+    align-items: center;
+    padding: 18px 25px;
+    background: #000000;
+    border-bottom: 1px solid var(--border);
+}
+
+.logo {
+    color: #ffffff;
+    font-size: 12px;
+    letter-spacing: 2px;
+}
+
+.logo::before {
+    content: "> ";
+    color: #777777;
+}
+
+/* =========================================
+   CONTEÚDO
+========================================= */
+
+.app {
+    position: relative;
+    z-index: 1;
+    width: 90%;
+    max-width: 700px;
+    margin: 60px auto;
+    text-align: center;
+    animation: aparecer 0.6s ease;
+}
+
+.app > h1 {
+    margin-bottom: 35px;
+    color: #ffffff;
+    font-size: 22px;
+    letter-spacing: 2px;
+    text-shadow: 3px 3px 0 #333333;
+}
+
+.app > h1::before {
+    content: "SYSTEM:// ";
+    color: #555555;
+    font-size: 10px;
+}
+
+/* =========================================
+   QUIZ — TERMINAL ASCII
+========================================= */
+
+.quiz {
+    position: relative;
+    padding: 40px 35px;
+    background: #000000;
+    border-top: 1px solid #777777;
+    border-bottom: 1px solid #777777;
+}
+
+.quiz::before,
+.quiz::after {
+    position: absolute;
+    color: #777777;
+    font-size: 9px;
+    white-space: nowrap;
+}
+
+.quiz::before {
+    content: "+----------------------------------------";
+    top: -5px;
+    left: 0;
+}
+
+.quiz::after {
+    content: "+----------------------------------------";
+    right: 0;
+    bottom: -5px;
+}
+
+/* =========================================
+   PROGRESSO
+========================================= */
+
+.progresso {
+    margin-bottom: 30px;
+    color: #777777;
+    font-size: 9px;
+}
+
+.progresso::before {
+    content: "[ ";
+    color: #555555;
+}
+
+.progresso::after {
+    content: " ]";
+    color: #555555;
+}
+
+.progresso span {
+    color: #ffffff;
+}
+
+/* =========================================
+   PERGUNTA
+========================================= */
+
+#questao {
+    margin-bottom: 30px;
+    color: #ffffff;
+    font-size: 14px;
+    line-height: 2;
+}
+
+/* =========================================
+   TENTATIVAS
+========================================= */
+
+.tentativas {
+    margin-bottom: 25px;
+    color: #777777;
+    font-size: 9px;
+}
+
+.tentativas::before {
+    content: "> ";
+    color: #555555;
+}
+
+#tentativas {
+    color: var(--wrong);
+    font-size: 12px;
+}
+
+/* =========================================
+   RESPOSTAS
+========================================= */
+
+.respostas {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 15px;
+}
+
+.btn {
+    position: relative;
+    min-height: 80px;
+    padding: 15px;
+    border: 1px solid #777777;
+    border-radius: 0;
+    background: #000000;
+    color: #ffffff;
+    font-size: 9px;
+    line-height: 1.8;
+    cursor: pointer;
+
+    transition:
+        transform 0.2s ease,
+        background 0.2s ease,
+        color 0.2s ease,
+        border-color 0.2s ease,
+        box-shadow 0.2s ease;
+}
+
+.btn::before {
+    content: "+";
+    position: absolute;
+    top: -6px;
+    left: -5px;
+    color: #ffffff;
+}
+
+.btn::after {
+    content: "+";
+    position: absolute;
+    right: -5px;
+    bottom: -6px;
+    color: #ffffff;
+}
+
+.btn:hover:not(:disabled) {
+    transform: translateY(-4px);
+    background: #ffffff;
+    color: #000000;
+    border-color: #ffffff;
+    box-shadow: 0 0 15px rgba(255, 255, 255, 0.25);
+}
+
+.btn:active:not(:disabled) {
+    transform: scale(0.97);
+}
+
+.btn:disabled {
+    cursor: not-allowed;
+    opacity: 0.5;
+}
+
+/* =========================================
+   RESPOSTA CORRETA
+========================================= */
+
+.btn.correta {
+    background: #001a0a;
+    color: var(--correct);
+    border-color: var(--correct);
+    animation: acertou 0.4s ease;
+}
+
+.btn.correta::before {
+    content: "[+]";
+    color: var(--correct);
+}
+
+.btn.correta::after {
+    content: "[OK]";
+    color: var(--correct);
+}
+
+/* =========================================
+   RESPOSTA ERRADA
+========================================= */
+
+.btn.errada {
+    background: #1a0000;
+    color: var(--wrong);
+    border-color: var(--wrong);
+    animation: tremer 0.35s ease;
+}
+
+.btn.errada::before {
+    content: "[X]";
+    color: var(--wrong);
+}
+
+.btn.errada::after {
+    content: "[ERR]";
+    color: var(--wrong);
+}
+
+/* =========================================
+   MENSAGEM
+========================================= */
+
+#mensagem {
+    min-height: 25px;
+    margin-top: 30px;
+    font-size: 10px;
+    line-height: 1.8;
+}
+
+#mensagem::before {
+    content: "> ";
+    color: #555555;
+}
+
+#mensagem.certo {
+    color: var(--correct);
+}
+
+#mensagem.errado {
+    color: var(--wrong);
+}
+
+/* =========================================
+   PONTUAÇÃO
+========================================= */
+
+.pontuacao {
+    margin-top: 25px;
+    padding-top: 20px;
+    border-top: 1px dashed #444444;
+    color: #777777;
+    font-size: 9px;
+}
+
+#pontuacao {
+    color: #ffffff;
+    font-size: 13px;
+}
+
+/* =========================================
+   CRONÔMETRO
+========================================= */
+
+.painel-tempo {
+    margin: 0 0 30px;
+    padding: 20px 12px;
+    border: 1px solid #ff3333;
+    background: #100000;
+}
+
+.tempo-cabecalho {
+    margin-bottom: 15px;
+    color: #ff3333;
+    font-size: 9px;
+    line-height: 1.8;
+    animation: piscar 0.7s steps(2, start) infinite;
+}
+
+#cronometro {
+    color: #ff3333;
+    font-size: clamp(24px, 5vw, 36px);
+    line-height: 1.5;
+    font-variant-numeric: tabular-nums;
+    text-shadow: 0 0 12px rgba(255, 51, 51, 0.5);
+}
+
+.barra-tempo {
+    width: 100%;
+    height: 10px;
+    margin: 15px 0;
+    overflow: hidden;
+    border: 1px solid #777777;
+    background: #111111;
+}
+
+#barra-tempo-preenchimento {
+    width: 100%;
+    height: 100%;
+    background: #ff3333;
+    transition: width 0.15s linear, background 0.2s ease;
+}
+
+.tempo-legenda {
+    color: #ff7777;
+    font-size: 7px;
+    line-height: 1.8;
+}
+
+/* =========================================
+   MODO DE PRESSÃO
+========================================= */
+
+body.timer-ativo .quiz {
+    animation: pulsarMusica 0.6s ease-in-out infinite;
+}
+
+body.timer-ativo .app > h1 {
+    animation: pulsarTitulo 0.45s ease-in-out infinite;
+}
+
+body.timer-ativo .painel-tempo {
+    animation: alertaBorda 0.7s linear infinite;
+}
+
+body.tempo-critico #cronometro {
+    animation: tremer 0.25s linear infinite;
+    color: #ff2222;
+}
+
+body.tempo-critico #barra-tempo-preenchimento {
+    background: #ff2222;
+}
+
+/* =========================================
+   GAME OVER
+========================================= */
+
+.fim-tempo {
+    position: fixed;
+    inset: 0;
+    z-index: 1000;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 20px;
+    background: rgba(0, 0, 0, 0.96);
+}
+
+.game-over-caixa {
+    width: 100%;
+    max-width: 560px;
+    padding: 35px 20px;
+    border: 2px solid #ff3333;
+    background: #080000;
+    text-align: center;
+    box-shadow: 0 0 30px rgba(255, 0, 0, 0.2);
+    animation: aparecer 0.4s ease;
+}
+
+.game-over-alerta {
+    margin-bottom: 30px;
+    color: #ff3333;
+    font-size: 9px;
+    line-height: 2;
+    animation: piscar 0.5s steps(2, start) infinite;
+}
+
+.game-over-caixa h2 {
+    margin-bottom: 25px;
+    color: #ff3333;
+    font-size: clamp(20px, 5vw, 32px);
+    animation: pulsarTitulo 0.6s ease-in-out infinite;
+}
+
+.game-over-caixa p {
+    margin-bottom: 18px;
+    color: #ffffff;
+    font-size: 9px;
+    line-height: 2;
+}
+
+#tentar-novamente {
+    margin-top: 20px;
+    padding: 16px;
+    border: 1px solid #ff3333;
+    background: #000000;
+    color: #ff3333;
+    font-size: 9px;
+    line-height: 1.8;
+    cursor: pointer;
+}
+
+#tentar-novamente:hover {
+    background: #ff3333;
+    color: #000000;
+}
+
+/* =========================================
+   FUNDO ANIMADO
+========================================= */
+
+.fundo {
+    position: fixed;
+    inset: 0;
+    z-index: 0;
+    overflow: hidden;
+    pointer-events: none;
+}
+
+.cubo {
+    position: absolute;
+    top: -40px;
+    width: 30px;
+    height: 30px;
+    background: #c5c4e2;
+    opacity: 0.15;
+    animation: cair 8s linear infinite;
+}
+
+.cubo:nth-child(1) { left: 5%; animation-delay: 0s; }
+.cubo:nth-child(2) { left: 20%; animation-delay: -2s; }
+.cubo:nth-child(3) { left: 40%; animation-delay: -1s; }
+.cubo:nth-child(4) { left: 60%; animation-delay: -4s; }
+.cubo:nth-child(5) { left: 80%; animation-delay: -3s; }
+.cubo:nth-child(6) { left: 95%; animation-delay: -5s; }
+
+/* =========================================
+   ANIMAÇÕES
+========================================= */
+
+@keyframes aparecer {
+    from { opacity: 0; transform: translateY(20px); }
+    to { opacity: 1; transform: translateY(0); }
+}
+
+@keyframes acertou {
+    0%, 100% { transform: scale(1); }
+    50% { transform: scale(1.05); }
+}
+
+@keyframes tremer {
+    0%, 100% { transform: translateX(0); }
+    25% { transform: translateX(-5px); }
+    50% { transform: translateX(5px); }
+    75% { transform: translateX(-3px); }
+}
+
+@keyframes pulsarMusica {
+    0%, 100% { transform: scale(1); }
+    50% { transform: scale(1.01); }
+}
+
+@keyframes pulsarTitulo {
+    0%, 100% { transform: scale(1); }
+    50% { transform: scale(1.025); }
+}
+
+@keyframes piscar {
+    to { visibility: hidden; }
+}
+
+@keyframes alertaBorda {
+    0%, 100% { border-color: #ff3333; }
+    50% { border-color: #770000; }
+}
+
+@keyframes cair {
+    from { transform: translateY(-40px) rotate(0deg); }
+    to { transform: translateY(110vh) rotate(360deg); }
+}
+
+/* =========================================
+   CELULAR
+========================================= */
+
+@media (max-width: 600px) {
+    .navbar {
+        justify-content: center;
+        padding: 15px;
+    }
+
+    .logo {
+        font-size: 9px;
+    }
+
+    .app {
+        width: 94%;
+        margin: 40px auto;
+    }
+
+    .app > h1 {
+        font-size: 16px;
+        line-height: 1.8;
+    }
+
+    .quiz {
+        padding: 35px 20px;
+    }
+
+    #questao {
+        font-size: 11px;
+        line-height: 2;
+    }
+
+    .respostas {
+        grid-template-columns: 1fr;
+    }
+
+    .btn {
+        min-height: 65px;
+        font-size: 8px;
+    }
+
+    .progresso,
+    .tentativas {
+        font-size: 8px;
+    }
+
+    #mensagem {
+        font-size: 8px;
+    }
+
+    #pontuacao {
+        font-size: 11px;
+    }
+
+    .tempo-cabecalho {
+        font-size: 7px;
+    }
+
+    .tempo-legenda {
+        font-size: 6px;
+    }
+
+    .game-over-caixa p {
+        font-size: 8px;
+    }
+
+    #tentar-novamente {
+        font-size: 8px;
+    }
+}
+
+/* Respeita a preferência por movimento reduzido */
+@media (prefers-reduced-motion: reduce) {
+    body.timer-ativo .quiz,
+    body.timer-ativo .app > h1,
+    body.timer-ativo .painel-tempo,
+    body.tempo-critico #cronometro {
+        animation: none;
+    }
+}

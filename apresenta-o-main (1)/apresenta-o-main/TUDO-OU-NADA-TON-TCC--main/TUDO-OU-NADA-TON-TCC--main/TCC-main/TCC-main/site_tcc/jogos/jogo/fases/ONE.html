@@ -1,0 +1,113 @@
+
+<!DOCTYPE html>
+<html lang="pt-BR">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Fase 1 - Jogos em Ação</title>
+
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Press+Start+2P&display=swap" rel="stylesheet">
+
+    <link rel="stylesheet" href="quiz.css">
+</head>
+
+<body>
+
+    <nav class="navbar">
+        <div class="logo">JOGOS EM AÇÃO</div>
+    </nav>
+
+    <main class="app">
+
+        <h1>FASE 1</h1>
+
+        <section class="quiz">
+
+            <div class="progresso">
+                PERGUNTA <span id="numero-pergunta">1</span> DE <span>3</span>
+            </div>
+
+            <!-- Cronômetro: aparece no primeiro clique -->
+            <div id="painel-tempo" class="painel-tempo" hidden>
+                <div class="tempo-cabecalho">
+                    !!! ALERTA: TEMPO LIMITADO !!!
+                </div>
+
+                <div id="cronometro" role="timer" aria-live="off">
+                    02:00
+                </div>
+
+                <div class="barra-tempo">
+                    <div id="barra-tempo-preenchimento"></div>
+                </div>
+
+                <div class="tempo-legenda">
+                    TEMPO RESTANTE PARA CONCLUIR A FASE
+                </div>
+            </div>
+
+            <div id="questao">
+                Como as pessoas se divertiam com jogos antes de existirem computadores e celulares?
+            </div>
+
+            <div class="tentativas">
+                Tentativas:
+                <span id="tentativas">2</span>
+            </div>
+
+            <div class="respostas">
+                <button class="btn">Alternativa A</button>
+                <button class="btn">Alternativa B</button>
+                <button class="btn">Alternativa C</button>
+                <button class="btn">Alternativa D</button>
+            </div>
+
+            <div id="mensagem" aria-live="polite"></div>
+
+            <div class="pontuacao">
+                Pontuação:
+                <span id="pontuacao">0</span>
+            </div>
+
+        </section>
+
+    </main>
+
+    <div class="fundo" aria-hidden="true">
+        <div class="cubo"></div>
+        <div class="cubo"></div>
+        <div class="cubo"></div>
+        <div class="cubo"></div>
+        <div class="cubo"></div>
+        <div class="cubo"></div>
+    </div>
+
+    <!-- Sem autoplay: a música começa após a primeira escolha -->
+    <audio id="musicaFundo" loop preload="auto">
+        <source src="../music/FORCA (1).mp3" type="audio/mpeg">
+    </audio>
+
+    <!-- Tela de derrota -->
+    <section id="fim-tempo" class="fim-tempo" hidden>
+        <div class="game-over-caixa">
+            <div class="game-over-alerta">!!! SYSTEM FAILURE !!!</div>
+
+            <h2>GAME OVER</h2>
+
+            <p>O TEMPO ACABOU.</p>
+            <p>FASE 1 NÃO CONCLUÍDA.</p>
+
+            <button id="tentar-novamente" type="button">
+                [ TENTAR NOVAMENTE ]
+            </button>
+        </div>
+    </section>
+
+    <script src="ONE.js"></script>
+
+</body>
+</html>

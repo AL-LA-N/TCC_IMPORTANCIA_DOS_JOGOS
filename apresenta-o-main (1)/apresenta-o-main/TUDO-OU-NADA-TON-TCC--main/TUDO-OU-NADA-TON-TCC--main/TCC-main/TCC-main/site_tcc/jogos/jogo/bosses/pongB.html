@@ -1,0 +1,195 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Pong contra o Robô</title>
+
+    <link rel="stylesheet" href="pongB.css">
+</head>
+
+<body>
+
+    <!-- ========================= -->
+    <!-- JOGO -->
+    <!-- ========================= -->
+
+    <main id="areaJogo">
+
+        <canvas id="board"></canvas>
+
+        <p class="controles">
+            🎮 Use W/S ou as setas ⬆️⬇️ para jogar
+        </p>
+
+    </main>
+
+
+    <!-- ========================= -->
+    <!-- TELA DE VITÓRIA -->
+    <!-- ========================= -->
+
+    <div id="telaVitoria" class="tela-final">
+
+        <div class="painel-final">
+
+            <pre class="ascii">
+  ███████╗████████╗ █████╗  ██████╗ ███████╗
+  ██╔════╝╚══██╔══╝██╔══██╗██════╝ ██╔════╝
+  ███████╗   ██║   ███████║██  ███╗█████╗
+  ╚════██║   ██║   ██╔══██║██   ██║██╔══╝
+  ███████║   ██║   ██║  ██║╚██████╔╝███████╗
+  ╚══════╝   ╚═╝   ╚═╝  ╚═╝ ╚═════╝ ╚══════╝
+
+              C L E A R !
+            </pre>
+
+            <h2>STAGE CLEAR</h2>
+
+            <p class="texto-final">
+                Parabéns! Você venceu!
+            </p>
+
+            <div class="resultado">
+
+                <p>
+                    Pontuação:
+                    <strong id="resultadoPontuacao">0</strong>
+                </p>
+
+            </div>
+
+            <div class="botoes-final">
+
+                <button id="avancar" class="botao-final">
+                    Avançar →
+                </button>
+
+                <button id="voltarVitoria" class="botao-final botao-voltar">
+                    ← Voltar
+                </button>
+
+            </div>
+
+        </div>
+
+    </div>
+
+
+    <!-- ========================= -->
+    <!-- TELA DE GAME OVER -->
+    <!-- ========================= -->
+
+    <div id="telaDerrota" class="tela-final">
+
+        <div class="painel-final derrota">
+
+            <pre class="ascii">
+   ██████╗  █████╗ ███╗   ███╗███████╗
+  ██╔════╝ ██╔══██╗████╗ ████║██╔════╝
+  ██║  ███╗███████║██╔████╔██║█████╗
+  ██║   ██║██╔══██║██║╚██╔╝██║██╔══╝
+  ╚██████╔╝██║  ██║██║ ╚═╝ ██║███████╗
+   ╚═════╝ ╚═╝  ╚═╝╚═╝     ╚═╝╚══════╝
+
+              O V E R
+            </pre>
+
+            <h2>GAME OVER</h2>
+
+            <p class="texto-final">
+                O robô venceu!
+            </p>
+
+            <div class="resultado">
+
+                <p>
+                    Pontuação:
+                    <strong id="derrotaPontuacao">0</strong>
+                </p>
+
+                <p>
+                    Pontuação do robô:
+                    <strong id="derrotaRobo">0</strong>
+                </p>
+
+            </div>
+
+            <!-- BOTÕES DA DERROTA -->
+
+            <div class="botoes-final">
+
+                <button id="reiniciarJogo" class="botao-final">
+                      Reiniciar Jogo
+                </button>
+
+                <button id="voltarDerrota" class="botao-final botao-voltar">
+                    ← Voltar
+                </button>
+
+            </div>
+
+        </div>
+
+    </div>
+
+
+    <!-- ========================= -->
+    <!-- TELA DE TEMPO -->
+    <!-- ========================= -->
+
+    <div id="telaTempo" class="tela-final">
+
+        <div class="painel-final derrota">
+
+            <pre class="ascii">
+                ███████╗████████╗ █████╗  ██████╗ ███████╗
+                ██╔════╝╚══██╔══╝██╔══██╗██════╝ ██╔════╝
+                ███████╗   ██║   ███████║██  ███╗█████╗
+                ╚════██║   ██║   ██╔══██║██   ██║██╔══╝
+                ███████║   ██║   ██║  ██║╚██████╔╝███████╗
+                ╚══════╝   ╚═╝   ╚═╝  ╚═╝ ╚═════╝ ╚══════╝
+              
+                            C L E A R !
+            </pre>
+
+            <h2>VITÓRIA</h2>
+
+            <p class="texto-final">
+                O tempo acabou!
+            </p>
+
+            <div class="resultado">
+
+                <p>
+                    Pontuação:
+                    <strong id="tempoPontuacao">0</strong>
+                </p>
+
+                <p>
+                    Pontuação do robô:
+                    <strong id="tempoRobo">0</strong>
+                </p>
+
+            </div>
+
+            <div class="botoes-final">
+
+                <button id="voltarTempo" class="botao-final botao-voltar">
+                    ← Voltar
+                </button>
+
+            </div>
+
+        </div>
+
+    </div>
+
+
+    <script src="pongB.js"></script>
+
+</body>
+
+</html>

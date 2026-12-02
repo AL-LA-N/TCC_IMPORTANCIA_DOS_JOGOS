@@ -1,0 +1,571 @@
+
+/* ==========================================
+   JOGOS EM AÇÃO — JOGO DA MEMÓRIA ASCII
+========================================== */
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+:root {
+    --fundo: #000000;
+    --painel: #080808;
+    --texto: #ffffff;
+    --secundario: #aaaaaa;
+    --borda: #777777;
+    --borda-escura: #333333;
+    --destaque: #ffffff;
+    --vitoria: #00ff66;
+    --derrota: #ff3333;
+}
+
+body {
+    min-height: 100vh;
+    font-family: "Courier New", monospace;
+    background: var(--fundo);
+    color: var(--texto);
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    overflow-x: hidden;
+    padding: 20px 0;
+}
+
+/* ==========================================
+   CONTAINER
+========================================== */
+
+.container {
+    width: 90%;
+    max-width: 700px;
+    min-height: 650px;
+    background: var(--painel);
+    border: 2px solid var(--borda);
+    border-radius: 0;
+    padding: 30px;
+    text-align: center;
+    box-shadow: none;
+    position: relative;
+}
+
+.container::before {
+    content: "+------------------------------------------+";
+    display: block;
+    color: var(--borda);
+    font-size: 14px;
+    white-space: nowrap;
+    overflow: hidden;
+    margin-bottom: 22px;
+}
+
+/* ==========================================
+   TÍTULO
+========================================== */
+
+h1 {
+    font-family: "Courier New", monospace;
+    font-size: 32px;
+    color: var(--texto);
+    margin-bottom: 15px;
+    letter-spacing: 2px;
+    overflow-wrap: anywhere;
+}
+
+h1::before {
+    content: "> ";
+    color: var(--vitoria);
+}
+
+.subtitulo {
+    font-size: 15px;
+    color: var(--secundario);
+    margin-bottom: 25px;
+}
+
+.subtitulo::before {
+    content: "SYSTEM:// ";
+    color: var(--vitoria);
+}
+
+/* ==========================================
+   STATUS
+========================================== */
+
+.status {
+    display: flex;
+    justify-content: center;
+    gap: 15px;
+    flex-wrap: wrap;
+    margin-bottom: 25px;
+    font-size: 14px;
+    font-weight: bold;
+    color: var(--secundario);
+}
+
+.status > div {
+    background: #000000;
+    border: 1px solid var(--borda);
+    padding: 12px;
+}
+
+.status span {
+    color: var(--vitoria);
+    font-size: 18px;
+}
+
+.status > div::before {
+    content: "[ ";
+    color: var(--borda);
+}
+
+.status > div::after {
+    content: " ]";
+    color: var(--borda);
+}
+
+/* ==========================================
+   TABULEIRO
+========================================== */
+
+#tabuleiro {
+    display: grid;
+    grid-template-columns: repeat(4, 90px);
+    justify-content: center;
+    gap: 12px;
+    margin: 25px auto;
+    max-width: 100%;
+}
+
+/* ==========================================
+   CARTAS
+========================================== */
+
+.carta {
+    width: 90px;
+    height: 90px;
+    background: #000000;
+    border: 2px solid var(--borda);
+    border-radius: 0;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    font-family: "Courier New", monospace;
+    font-size: 30px;
+    color: var(--texto);
+    cursor: pointer;
+    box-shadow: none;
+    transition: background 0.2s, border-color 0.2s;
+}
+
+.carta::before {
+    content: "[?]";
+    color: var(--secundario);
+    font-size: 23px;
+}
+
+.carta:hover {
+    background: #171717;
+    border-color: var(--texto);
+    transform: none;
+}
+
+/* ==========================================
+   CARTA ABERTA
+========================================== */
+
+.carta.aberta {
+    background: #080808;
+    color: var(--vitoria);
+    border: 2px solid var(--vitoria);
+    box-shadow: 0 0 10px #00ff6622;
+}
+
+.carta.aberta::before {
+    content: none;
+}
+
+/* ==========================================
+   CARTA CERTA
+========================================== */
+
+.carta.certa {
+    background: #001a0a;
+    color: var(--vitoria);
+    border: 2px solid var(--vitoria);
+    cursor: default;
+    box-shadow: none;
+}
+
+.carta.certa::before {
+    content: none;
+}
+
+.carta.certa:hover {
+    background: #001a0a;
+    border-color: var(--vitoria);
+}
+
+/* ==========================================
+   MENSAGEM
+========================================== */
+
+#mensagem {
+    min-height: 35px;
+    font-size: 15px;
+    font-weight: bold;
+    color: var(--vitoria);
+    margin-top: 15px;
+    overflow-wrap: anywhere;
+}
+
+#mensagem::before {
+    content: "> ";
+    color: var(--secundario);
+}
+
+/* ==========================================
+   BOTÃO VOLTAR
+========================================== */
+
+#voltar {
+    margin-top: 20px;
+    padding: 13px 22px;
+    border: 2px solid var(--borda);
+    border-radius: 0;
+    background: #000000;
+    color: var(--texto);
+    font-family: "Courier New", monospace;
+    font-size: 14px;
+    font-weight: bold;
+    cursor: pointer;
+    transition: background 0.2s, color 0.2s;
+}
+
+#voltar::before {
+    content: "< ";
+    color: var(--vitoria);
+}
+
+#voltar:hover {
+    background: var(--texto);
+    color: #000000;
+    transform: none;
+}
+
+/* ==========================================
+   TELAS FINAIS
+========================================== */
+
+.tela-final {
+    position: fixed;
+    inset: 0;
+    background: rgba(0, 0, 0, 0.96);
+    display: none;
+    justify-content: center;
+    align-items: center;
+    z-index: 999;
+    padding: 15px;
+    overflow-y: auto;
+}
+
+/* ==========================================
+   PAINEL FINAL
+========================================== */
+
+.painel-final {
+    width: 90%;
+    max-width: 700px;
+    min-height: 500px;
+    background: #000000;
+    border: 2px solid var(--vitoria);
+    border-radius: 0;
+    padding: 30px;
+    padding-bottom: 90px;
+    text-align: center;
+    color: var(--texto);
+    box-shadow: 0 0 25px #00ff6622;
+    position: relative;
+}
+
+.painel-final::before {
+    content: "+------------------------------------------+";
+    display: block;
+    color: var(--vitoria);
+    font-family: "Courier New", monospace;
+    font-size: 15px;
+    white-space: nowrap;
+    overflow: hidden;
+    margin-bottom: 25px;
+}
+
+.painel-final::after {
+    content: "+------------------------------------------+";
+    display: block;
+    color: var(--vitoria);
+    font-family: "Courier New", monospace;
+    font-size: 15px;
+    white-space: nowrap;
+    overflow: hidden;
+    margin-top: 25px;
+}
+
+/* ==========================================
+   DESENHO ASCII
+========================================== */
+
+.ascii {
+    font-family: "Courier New", monospace;
+    font-size: 12px;
+    line-height: 1.3;
+    color: var(--vitoria);
+    margin-bottom: 25px;
+    overflow-x: auto;
+    white-space: pre;
+}
+
+/* ==========================================
+   TÍTULO FINAL
+========================================== */
+
+.painel-final h2 {
+    font-family: "Courier New", monospace;
+    font-size: 32px;
+    letter-spacing: 3px;
+    margin-bottom: 18px;
+    color: var(--texto);
+    overflow-wrap: anywhere;
+}
+
+.painel-final h2::before {
+    content: "> ";
+    color: var(--vitoria);
+}
+
+.texto-final {
+    font-size: 16px;
+    color: var(--secundario);
+    margin-bottom: 25px;
+    line-height: 1.6;
+}
+
+/* ==========================================
+   RESULTADO FINAL
+========================================== */
+
+.resultado {
+    background: #000000;
+    border: 1px solid var(--borda);
+    border-radius: 0;
+    padding: 15px;
+    width: 280px;
+    max-width: 100%;
+    margin: 0 auto;
+}
+
+.resultado::before {
+    content: "SYSTEM:// RESULTADO";
+    display: block;
+    color: var(--secundario);
+    font-size: 12px;
+    margin-bottom: 15px;
+}
+
+.resultado p {
+    margin: 12px 0;
+    font-size: 15px;
+    color: var(--texto);
+    overflow-wrap: anywhere;
+}
+
+.resultado strong {
+    color: var(--vitoria);
+    font-size: 20px;
+}
+
+/* ==========================================
+   BOTÃO FINAL
+========================================== */
+
+.botao-final {
+    position: absolute;
+    right: 25px;
+    bottom: 25px;
+    padding: 13px 20px;
+    border: 2px solid var(--vitoria);
+    border-radius: 0;
+    background: #000000;
+    color: var(--vitoria);
+    font-family: "Courier New", monospace;
+    font-size: 13px;
+    font-weight: bold;
+    cursor: pointer;
+    transition: background 0.2s, color 0.2s;
+}
+
+.botao-final::before {
+    content: "> ";
+}
+
+.botao-final:hover {
+    background: var(--vitoria);
+    color: #000000;
+}
+
+/* ==========================================
+   DERROTA / GAME OVER
+========================================== */
+
+.painel-final.derrota {
+    border-color: var(--derrota);
+    box-shadow: 0 0 25px #ff333322;
+}
+
+.painel-final.derrota::before,
+.painel-final.derrota::after {
+    color: var(--derrota);
+}
+
+.derrota .ascii {
+    color: var(--derrota);
+}
+
+.derrota h2::before {
+    color: var(--derrota);
+}
+
+.derrota .resultado {
+    border-color: var(--derrota);
+}
+
+.derrota .resultado strong {
+    color: var(--derrota);
+}
+
+.derrota .botao-final {
+    border-color: var(--derrota);
+    color: var(--derrota);
+}
+
+.derrota .botao-final:hover {
+    background: var(--derrota);
+    color: #000000;
+}
+
+/* ==========================================
+   RESPONSIVIDADE
+========================================== */
+
+@media (max-width: 600px) {
+    body {
+        align-items: flex-start;
+    }
+
+    .container {
+        width: 95%;
+        min-height: 0;
+        padding: 20px 10px;
+    }
+
+    .container::before {
+        font-size: 10px;
+    }
+
+    h1 {
+        font-size: 23px;
+        letter-spacing: 1px;
+    }
+
+    .subtitulo {
+        font-size: 13px;
+    }
+
+    .status {
+        gap: 8px;
+        font-size: 12px;
+    }
+
+    .status > div {
+        padding: 9px 6px;
+    }
+
+    .status span {
+        font-size: 15px;
+    }
+
+    #tabuleiro {
+        grid-template-columns: repeat(4, minmax(0, 65px));
+        gap: 8px;
+        width: 100%;
+    }
+
+    .carta {
+        width: 100%;
+        height: 65px;
+        font-size: 24px;
+    }
+
+    .carta::before {
+        font-size: 19px;
+    }
+
+    #mensagem {
+        font-size: 13px;
+    }
+
+    .painel-final {
+        width: 100%;
+        min-height: 0;
+        padding: 20px 10px;
+    }
+
+    .painel-final::before,
+    .painel-final::after {
+        font-size: 9px;
+    }
+
+    .ascii {
+        font-size: 7px;
+    }
+
+    .painel-final h2 {
+        font-size: 23px;
+        letter-spacing: 1px;
+    }
+
+    .texto-final {
+        font-size: 14px;
+    }
+
+    .resultado p {
+        font-size: 13px;
+    }
+
+    .resultado strong {
+        font-size: 17px;
+    }
+
+    .botao-final {
+        position: static;
+        margin-top: 25px;
+        max-width: 100%;
+        font-size: 11px;
+    }
+}
+
+@media (max-width: 340px) {
+    #tabuleiro {
+        grid-template-columns: repeat(4, minmax(0, 55px));
+        gap: 5px;
+    }
+
+    .carta {
+        height: 55px;
+        font-size: 20px;
+    }
+
+    .carta::before {
+        font-size: 16px;
+    }
+}

@@ -1,0 +1,76 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Jogo da Velha</title>
+
+    <link rel="stylesheet" href="Tictactoe.css">
+</head>
+
+<body>
+
+    <!-- BOTÃO VOLTAR -->
+    <button class="botaovl" onclick="window.location.href='../index.html'">
+        ← Voltar
+    </button>
+
+    <!-- TÍTULO -->
+    <header>
+        <h1 class="game-title"> Jogo da Velha </h1>
+        <hr>
+    </header>
+
+
+    <!-- ESCOLHA DO MODO -->
+    <div class="game-mode">
+
+        <button id="player-mode">
+             2 Jogadores
+        </button>
+
+        <button id="robot-mode">
+            Jogar contra o Robô
+        </button>
+
+    </div>
+
+
+    <!-- MENSAGEM -->
+    <h2 id="status">
+        Escolha um modo de jogo
+    </h2>
+
+
+    <!-- TABULEIRO -->
+    <div id="game-board">
+
+        <div class="game-cell" data-cell-index="0"></div>
+        <div class="game-cell" data-cell-index="1"></div>
+        <div class="game-cell" data-cell-index="2"></div>
+
+        <div class="game-cell" data-cell-index="3"></div>
+        <div class="game-cell" data-cell-index="4"></div>
+        <div class="game-cell" data-cell-index="5"></div>
+
+        <div class="game-cell" data-cell-index="6"></div>
+        <div class="game-cell" data-cell-index="7"></div>
+        <div class="game-cell" data-cell-index="8"></div>
+
+    </div>
+
+
+    <!-- BOTÃO REINICIAR -->
+    <button id="reset-button">
+          Reiniciar
+    </button>
+
+
+    <!-- JAVASCRIPT -->
+    <script src="Tictactoe.js"></script>
+
+</body>
+
+</html>

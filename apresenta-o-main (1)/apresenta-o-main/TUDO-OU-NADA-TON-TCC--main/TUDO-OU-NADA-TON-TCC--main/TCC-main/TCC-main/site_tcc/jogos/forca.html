@@ -1,0 +1,72 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Jogo da Forca</title>
+    <link rel="stylesheet" href="forca.css">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Press+Start+2P&display=swap" rel="stylesheet">
+</head>
+<body>
+    <header>
+        <button class="botaovl" onclick="window.location.href='../jogos.html'">
+            Voltar
+        </button>
+    
+
+        <h1 class="TITULO">Jogo da Forca</h1>
+        <p class="TITULO">Vidas restantes: <span id="vidas">6</span></p>
+        <div class="forca">
+            <div class="poste"></div>
+            <div class="topo"></div>
+            <div class="corda"></div>
+        
+            <div id="cabeca" class="parte"></div>
+            <div id="corpo" class="parte"></div>
+            <div id="bracoE" class="parte"></div>
+            <div id="bracoD" class="parte"></div>
+            <div id="pernaE" class="parte"></div>
+            <div id="pernaD" class="parte"></div>
+        </div>
+    </header>
+ 
+    <main class="container-jogo">
+       
+        <h2 id="mensagem"></h2>
+       
+       
+        <div id="palavra" class="palavra-secreta"></div>
+ 
+       
+        <div id="teclado" class="teclado"></div>
+    </main>
+ <br>
+
+ 
+    <footer>
+        <button class="botao" id="reiniciar">Reiniciar Jogo</button>
+    </footer>
+
+
+
+
+
+    
+    
+ 
+
+    <div class="fundo">
+        <div class="cubo"></div>
+        <div class="cubo"></div>
+        <div class="cubo"></div>
+        <div class="cubo"></div>
+        <div class="cubo"></div>
+        <div class="cubo"></div>
+    </div>
+
+    
+    <script src="forca.js"></script>
+</body>
+</html>

@@ -1,0 +1,757 @@
+
+/* ==========================================
+   JOGOS EM AÇÃO — JOKENPO ASCII
+========================================== */
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+:root {
+    --fundo: #000000;
+    --painel: #080808;
+    --texto: #ffffff;
+    --secundario: #aaaaaa;
+    --borda: #777777;
+    --borda-escura: #333333;
+    --vitoria: #00ff66;
+    --derrota: #ff3333;
+    --empate: #ffff55;
+}
+
+body {
+    font-family: "Courier New", monospace;
+    background: var(--fundo);
+    color: var(--texto);
+    text-align: center;
+    min-height: 100vh;
+    overflow-x: hidden;
+}
+
+#jogo {
+    min-height: 100vh;
+    padding: 25px 20px 40px;
+}
+
+/* ==========================================
+   CABEÇALHO
+========================================== */
+
+header {
+    margin-bottom: 25px;
+}
+
+header h1 {
+    font-size: 42px;
+    letter-spacing: 8px;
+    margin-bottom: 15px;
+    text-transform: uppercase;
+}
+
+header h1::before {
+    content: "> ";
+    color: var(--vitoria);
+}
+
+header h1::after {
+    content: " <";
+    color: var(--vitoria);
+}
+
+header h2 {
+    font-size: 26px;
+    margin-bottom: 10px;
+}
+
+header h2::before {
+    content: "[ ";
+    color: var(--secundario);
+}
+
+header h2::after {
+    content: " ]";
+    color: var(--secundario);
+}
+
+header p {
+    font-size: 16px;
+    color: var(--secundario);
+}
+
+header p::before {
+    content: "SYSTEM:// ";
+    color: var(--vitoria);
+}
+
+/* ==========================================
+   RODADAS
+========================================== */
+
+.rodadas {
+    margin-bottom: 25px;
+}
+
+.rodadas h3 {
+    font-size: 14px;
+    margin-bottom: 12px;
+    letter-spacing: 3px;
+}
+
+.rodadas h3::before {
+    content: "[ ";
+    color: var(--vitoria);
+}
+
+.rodadas h3::after {
+    content: " ]";
+    color: var(--vitoria);
+}
+
+.pontos-rodada {
+    display: flex;
+    justify-content: center;
+    gap: 15px;
+}
+
+.pontos-rodada span {
+    width: 35px;
+    height: 35px;
+    border: 2px solid var(--borda);
+    background: var(--fundo);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    border-radius: 0;
+}
+
+.pontos-rodada span::before {
+    content: "?";
+    color: var(--secundario);
+    font-weight: bold;
+}
+
+.pontos-rodada span.player-win {
+    background: #001a0a;
+    border-color: var(--vitoria);
+    box-shadow: 0 0 8px #00ff6644;
+}
+
+.pontos-rodada span.player-win::before {
+    content: "V";
+    color: var(--vitoria);
+}
+
+.pontos-rodada span.robot-win {
+    background: #1a0000;
+    border-color: var(--derrota);
+    box-shadow: 0 0 8px #ff333344;
+}
+
+.pontos-rodada span.robot-win::before {
+    content: "X";
+    color: var(--derrota);
+}
+
+.pontos-rodada span.draw {
+    background: #191900;
+    border-color: var(--empate);
+}
+
+.pontos-rodada span.draw::before {
+    content: "=";
+    color: var(--empate);
+}
+
+/* ==========================================
+   JOGADORES
+========================================== */
+
+.jogadores {
+    display: flex;
+    justify-content: center;
+    align-items: stretch;
+    gap: 25px;
+    width: 100%;
+    max-width: 1100px;
+    margin: auto;
+}
+
+.jogador {
+    width: 390px;
+    min-height: 455px;
+    padding: 22px;
+    background: var(--painel);
+    border: 2px solid var(--borda);
+    border-radius: 0;
+    box-shadow: none;
+    position: relative;
+}
+
+.jogador::before {
+    content: "+--------------------------------+";
+    display: block;
+    color: var(--borda);
+    font-size: 13px;
+    white-space: nowrap;
+    overflow: hidden;
+    margin-bottom: 15px;
+}
+
+.jogador::after {
+    content: "+--------------------------------+";
+    display: block;
+    color: var(--borda);
+    font-size: 13px;
+    white-space: nowrap;
+    overflow: hidden;
+    margin-top: 15px;
+}
+
+.jogador h2 {
+    font-size: 22px;
+    margin-bottom: 10px;
+}
+
+.jogador h2::before {
+    content: "> ";
+    color: var(--vitoria);
+}
+
+.instrucao {
+    color: var(--secundario);
+    font-size: 14px;
+    margin-bottom: 20px;
+}
+
+/* ==========================================
+   ESCOLHAS DO JOGADOR
+========================================== */
+
+.opcoes {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 12px;
+}
+
+.escolha {
+    width: 270px;
+    min-height: 75px;
+    border-radius: 0;
+    border: 2px solid var(--borda);
+    background: #000000;
+    color: var(--texto);
+    cursor: pointer;
+    display: flex;
+    align-items: center;
+    justify-content: flex-start;
+    gap: 15px;
+    padding: 10px 20px;
+    font-family: "Courier New", monospace;
+    transition: background 0.2s, border-color 0.2s;
+}
+
+.escolha span {
+    font-size: 30px;
+    width: 45px;
+}
+
+.escolha strong {
+    font-size: 20px;
+    text-transform: uppercase;
+}
+
+.escolha strong::before {
+    content: "[ ";
+    color: var(--secundario);
+}
+
+.escolha strong::after {
+    content: " ]";
+    color: var(--secundario);
+}
+
+.escolha:hover {
+    background: #171717;
+    border-color: var(--vitoria);
+    box-shadow: 0 0 10px #00ff6622;
+    transform: none;
+}
+
+.escolha:active {
+    background: #222222;
+    transform: scale(0.98);
+}
+
+.escolha:disabled {
+    cursor: default;
+    opacity: 0.45;
+    transform: none;
+}
+
+/* ==========================================
+   CARTAS DO ROBÔ
+========================================== */
+
+.cartas-robo {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 12px;
+}
+
+.carta-robo {
+    width: 270px;
+    height: 75px;
+    border-radius: 0;
+    border: 2px dashed var(--borda);
+    background: #050505;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    transition: transform 0.8s ease, border-color 0.3s;
+}
+
+.carta-robo span {
+    font-family: "Courier New", monospace;
+    font-size: 25px;
+    color: var(--secundario);
+}
+
+.carta-robo span::before {
+    content: "[ ";
+}
+
+.carta-robo span::after {
+    content: " ]";
+}
+
+.carta-robo.robo-escolhida {
+    animation: roboEmpurraCarta 1s ease-in-out;
+    border-color: var(--vitoria);
+    box-shadow: 0 0 12px #00ff6633;
+    z-index: 10;
+}
+
+@keyframes roboEmpurraCarta {
+    0% {
+        transform: translateX(0);
+    }
+
+    20% {
+        transform: translateX(10px);
+    }
+
+    45% {
+        transform: translateX(-25px);
+    }
+
+    70% {
+        transform: translateX(-40px);
+    }
+
+    100% {
+        transform: translateX(-30px);
+    }
+}
+
+/* ==========================================
+   CARTA REVELADA
+========================================== */
+
+.carta-robo.revelada {
+    background: #080808;
+    border: 2px solid var(--vitoria);
+}
+
+.carta-robo.revelada span {
+    color: var(--vitoria);
+    font-size: 20px;
+    font-weight: bold;
+}
+
+/* ==========================================
+   TEXTO DAS ESCOLHAS
+========================================== */
+
+.escolha-texto {
+    margin-top: 18px;
+    color: var(--secundario);
+    font-size: 14px;
+    overflow-wrap: anywhere;
+}
+
+.escolha-texto::before {
+    content: "OUTPUT:// ";
+    color: var(--vitoria);
+}
+
+.escolha-texto span {
+    font-weight: bold;
+    color: var(--texto);
+}
+
+/* ==========================================
+   VERSUS
+========================================== */
+
+.versus {
+    font-size: 28px;
+    font-weight: bold;
+    align-self: center;
+    color: var(--vitoria);
+}
+
+.versus::before {
+    content: "[ ";
+}
+
+.versus::after {
+    content: " ]";
+}
+
+/* ==========================================
+   RESULTADO DA RODADA
+========================================== */
+
+.resultado {
+    margin-top: 25px;
+}
+
+.resultado h2 {
+    font-size: 20px;
+    margin-bottom: 20px;
+}
+
+.resultado h2::before {
+    content: "> ";
+    color: var(--vitoria);
+}
+
+/* ==========================================
+   PLACAR
+========================================== */
+
+.placar {
+    display: flex;
+    justify-content: center;
+    gap: 12px;
+    flex-wrap: wrap;
+}
+
+.placar div {
+    width: 115px;
+    padding: 15px 8px;
+    background: #050505;
+    border: 2px solid var(--borda);
+    border-radius: 0;
+    box-shadow: none;
+}
+
+.placar h3 {
+    font-size: 12px;
+    margin-bottom: 10px;
+    color: var(--secundario);
+}
+
+.placar h3::before {
+    content: "[ ";
+}
+
+.placar h3::after {
+    content: " ]";
+}
+
+.placar span {
+    font-size: 25px;
+    font-weight: bold;
+}
+
+/* ==========================================
+   TELAS FINAIS
+========================================== */
+
+.tela-final {
+    position: fixed;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    background: rgba(0, 0, 0, 0.96);
+    display: none;
+    justify-content: center;
+    align-items: center;
+    z-index: 9999;
+    padding: 15px;
+    overflow-y: auto;
+}
+
+/* ==========================================
+   PAINEL ASCII
+========================================== */
+
+.painel-final {
+    position: relative;
+    width: 90%;
+    max-width: 700px;
+    min-height: 540px;
+    padding: 30px;
+    padding-bottom: 95px;
+    background: #000000;
+    color: var(--texto);
+    border: 2px solid var(--vitoria);
+    border-radius: 0;
+    box-shadow: 0 0 25px #00ff6622;
+}
+
+.painel-final::before {
+    content: "+------------------------------------------+";
+    display: block;
+    color: var(--vitoria);
+    font-family: "Courier New", monospace;
+    font-size: 16px;
+    white-space: nowrap;
+    overflow: hidden;
+    margin-bottom: 20px;
+}
+
+.painel-final::after {
+    content: "+------------------------------------------+";
+    display: block;
+    color: var(--vitoria);
+    font-family: "Courier New", monospace;
+    font-size: 16px;
+    white-space: nowrap;
+    overflow: hidden;
+    margin-top: 25px;
+}
+
+.ascii-titulo {
+    font-family: "Courier New", monospace;
+    font-size: 18px;
+    line-height: 1.5;
+    color: var(--vitoria);
+    margin-bottom: 25px;
+    white-space: pre-wrap;
+    overflow-wrap: anywhere;
+}
+
+.ascii-desenho {
+    font-family: "Courier New", monospace;
+    font-size: 18px;
+    line-height: 1.5;
+    margin-bottom: 25px;
+    white-space: pre-wrap;
+    overflow-wrap: anywhere;
+}
+
+.resultado-final {
+    background: #000000;
+    border: 1px solid var(--borda);
+    border-radius: 0;
+    width: 320px;
+    max-width: 100%;
+    margin: auto;
+    padding: 15px;
+}
+
+.resultado-final::before {
+    content: "SYSTEM:// RESULTADO";
+    display: block;
+    font-family: "Courier New", monospace;
+    font-size: 12px;
+    color: var(--secundario);
+    margin-bottom: 15px;
+}
+
+.resultado-final p {
+    font-family: "Press Start 2P", "Courier New", monospace;
+    font-size: 10px;
+    margin: 12px 0;
+    line-height: 1.8;
+    overflow-wrap: anywhere;
+}
+
+.resultado-final strong {
+    color: var(--vitoria);
+    font-size: 17px;
+}
+
+/* ==========================================
+   BOTÕES FINAIS
+========================================== */
+
+.btn-final {
+    position: absolute;
+    right: 25px;
+    bottom: 25px;
+    padding: 15px 18px;
+    border: 2px solid var(--vitoria);
+    border-radius: 0;
+    background: #000000;
+    color: var(--vitoria);
+    font-family: "Courier New", monospace;
+    font-size: 13px;
+    font-weight: bold;
+    cursor: pointer;
+    transition: background 0.2s, color 0.2s;
+}
+
+.btn-final::before {
+    content: "> ";
+}
+
+.btn-final:hover {
+    background: var(--vitoria);
+    color: #000000;
+}
+
+/* ==========================================
+   GAME OVER
+========================================== */
+
+.painel-final.derrota {
+    border-color: var(--derrota);
+    box-shadow: 0 0 25px #ff333322;
+}
+
+.derrota::before,
+.derrota::after {
+    color: var(--derrota);
+}
+
+.derrota .ascii-titulo {
+    color: var(--derrota);
+}
+
+.derrota .resultado-final {
+    border-color: var(--derrota);
+}
+
+.derrota .resultado-final strong {
+    color: var(--derrota);
+}
+
+.derrota .btn-final {
+    border-color: var(--derrota);
+    color: var(--derrota);
+}
+
+.derrota .btn-final:hover {
+    background: var(--derrota);
+    color: #000000;
+}
+
+/* ==========================================
+   RESPONSIVIDADE
+========================================== */
+
+@media (max-width: 850px) {
+    .jogadores {
+        flex-direction: column;
+        align-items: center;
+        gap: 20px;
+    }
+
+    .versus {
+        margin: 5px 0;
+    }
+
+    .jogador {
+        width: 100%;
+        max-width: 390px;
+    }
+}
+
+@media (max-width: 500px) {
+    #jogo {
+        padding: 20px 10px 30px;
+    }
+
+    header h1 {
+        font-size: 26px;
+        letter-spacing: 3px;
+    }
+
+    header h2 {
+        font-size: 19px;
+    }
+
+    header p {
+        font-size: 13px;
+    }
+
+    .jogador {
+        padding: 15px 8px;
+    }
+
+    .jogador::before,
+    .jogador::after {
+        font-size: 11px;
+    }
+
+    .escolha,
+    .carta-robo {
+        width: 100%;
+        max-width: 270px;
+        height: 70px;
+    }
+
+    .escolha {
+        padding: 8px 12px;
+        gap: 10px;
+    }
+
+    .escolha span {
+        font-size: 25px;
+        width: 35px;
+    }
+
+    .escolha strong {
+        font-size: 16px;
+    }
+
+    .placar {
+        gap: 8px;
+    }
+
+    .placar div {
+        width: 95px;
+    }
+
+    .painel-final {
+        width: 100%;
+        min-height: 0;
+        padding: 20px 12px;
+        padding-bottom: 25px;
+    }
+
+    .painel-final::before,
+    .painel-final::after {
+        font-size: 10px;
+    }
+
+    .ascii-titulo {
+        font-size: 11px;
+    }
+
+    .ascii-desenho {
+        font-size: 12px;
+    }
+
+    .resultado-final p {
+        font-size: 8px;
+    }
+
+    .resultado-final strong {
+        font-size: 14px;
+    }
+
+    .btn-final {
+        position: static;
+        margin-top: 25px;
+        max-width: 100%;
+        font-size: 11px;
+    }
+}

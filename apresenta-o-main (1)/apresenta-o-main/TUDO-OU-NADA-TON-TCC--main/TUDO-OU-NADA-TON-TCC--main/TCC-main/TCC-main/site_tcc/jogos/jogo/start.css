@@ -1,0 +1,429 @@
+/* ==================================================
+   START SCREEN — ARTE ASCII
+================================================== */
+
+* {
+    margin: 0;
+    padding: 0;
+
+    box-sizing: border-box;
+
+    font-family:
+        "Press Start 2P",
+        system-ui,
+        sans-serif;
+
+    font-weight: 400;
+    font-style: normal;
+}
+
+
+html,
+body {
+    width: 100%;
+    height: 100%;
+
+    background: #000000;
+
+    color: #ffffff;
+
+    overflow: hidden;
+}
+
+
+/* ==================================================
+   TELA
+================================================== */
+
+.start-screen {
+    position: relative;
+
+    width: 100vw;
+    height: 100vh;
+
+    display: flex;
+
+    flex-direction: column;
+
+    align-items: center;
+    justify-content: center;
+
+    background: #000000;
+
+    overflow: hidden;
+}
+
+
+/* ==================================================
+   FUNDO ASCII
+================================================== */
+
+.ascii-background {
+    position: absolute;
+
+    inset: 0;
+
+    z-index: 0;
+
+    opacity: 0.35;
+
+    pointer-events: none;
+}
+
+
+.ascii-background::before {
+    content:
+        ".       *       .       .       *       .       *\A"
+        "    *       .       *       .       .       *    \A"
+        ".       .       *       .       *       .       .\A"
+        "    .       *       .       .       *       .    \A"
+        "*       .       .       *       .       .       *";
+
+    position: absolute;
+
+    inset: 0;
+
+    color: #444444;
+
+    font-size: 10px;
+
+    line-height: 4;
+
+    white-space: pre;
+
+    overflow: hidden;
+}
+
+
+/* ==================================================
+   TÍTULO
+================================================== */
+
+.start-title {
+    position: relative;
+
+    z-index: 2;
+
+    text-align: center;
+
+    margin-bottom: 80px;
+}
+
+
+.system {
+    margin-bottom: 15px;
+
+    color: #666666;
+
+    font-size: 10px;
+
+    letter-spacing: 3px;
+
+    text-align: left;
+}
+
+
+.start-title h1 {
+    font-size: 26px;
+
+    color: #ffffff;
+
+    letter-spacing: 3px;
+
+    text-shadow:
+        3px 3px 0 #333333;
+}
+
+
+.start-title p {
+    margin-top: 15px;
+
+    color: #777777;
+
+    font-size: 9px;
+
+    letter-spacing: 2px;
+}
+
+
+/* ==================================================
+   ÁREA DO START
+================================================== */
+
+.start-area {
+    position: relative;
+
+    z-index: 2;
+
+    display: flex;
+
+    flex-direction: column;
+
+    align-items: center;
+}
+
+
+/* ==================================================
+   BOTÃO START
+================================================== */
+
+#start {
+    position: relative;
+
+    min-width: 260px;
+
+    padding: 20px 35px;
+
+    background: #000000;
+
+    color: #ffffff;
+
+    border: 1px solid #ffffff;
+
+    font-family:
+        "Press Start 2P",
+        system-ui,
+        sans-serif;
+
+    font-size: 14px;
+
+    font-weight: 400;
+
+    font-style: normal;
+
+    letter-spacing: 3px;
+
+    cursor: pointer;
+
+    transition:
+        background 0.2s ease,
+        color 0.2s ease,
+        transform 0.2s ease,
+        box-shadow 0.2s ease;
+
+    animation:
+        start-pulse 1.2s infinite;
+}
+
+
+/* ==================================================
+   CANTOS ASCII
+================================================== */
+
+#start::before {
+    content: "+";
+
+    position: absolute;
+
+    top: -8px;
+    left: -7px;
+
+    color: #ffffff;
+
+    font-size: 12px;
+}
+
+
+#start::after {
+    content: "+";
+
+    position: absolute;
+
+    bottom: -8px;
+    right: -7px;
+
+    color: #ffffff;
+
+    font-size: 12px;
+}
+
+
+/* ==================================================
+   LINHAS DECORATIVAS
+================================================== */
+
+.start-area::before {
+    content:
+        "------------------------------";
+
+    position: absolute;
+
+    top: -25px;
+
+    left: 50%;
+
+    transform: translateX(-50%);
+
+    color: #444444;
+
+    font-size: 8px;
+
+    white-space: nowrap;
+}
+
+
+.start-area::after {
+    content:
+        "------------------------------";
+
+    position: absolute;
+
+    bottom: 35px;
+
+    left: 50%;
+
+    transform: translateX(-50%);
+
+    color: #444444;
+
+    font-size: 8px;
+
+    white-space: nowrap;
+}
+
+
+/* ==================================================
+   HOVER
+================================================== */
+
+#start:hover {
+    background: #ffffff;
+
+    color: #000000;
+
+    transform:
+        translateY(-4px);
+
+    box-shadow:
+        0 0 10px rgba(255, 255, 255, 0.5),
+        0 0 30px rgba(255, 255, 255, 0.2);
+}
+
+
+/* ==================================================
+   CLIQUE
+================================================== */
+
+#start:active {
+    transform:
+        translateY(0)
+        scale(0.95);
+}
+
+
+/* ==================================================
+   TEXTO
+================================================== */
+
+.press-start {
+    margin-top: 30px;
+
+    color: #666666;
+
+    font-size: 8px;
+
+    letter-spacing: 1px;
+
+    animation:
+        text-pulse 1.2s infinite;
+}
+
+
+/* ==================================================
+   RODAPÉ
+================================================== */
+
+.copyright {
+    position: absolute;
+
+    bottom: 25px;
+
+    left: 50%;
+
+    transform: translateX(-50%);
+
+    color: #333333;
+
+    font-size: 7px;
+
+    white-space: nowrap;
+}
+
+
+/* ==================================================
+   ANIMAÇÃO DO START
+================================================== */
+
+@keyframes start-pulse {
+
+    0%,
+    100% {
+        opacity: 1;
+
+        box-shadow:
+            0 0 5px rgba(255, 255, 255, 0.1);
+    }
+
+    50% {
+        opacity: 0.7;
+
+        box-shadow:
+            0 0 15px rgba(255, 255, 255, 0.25);
+    }
+}
+
+
+@keyframes text-pulse {
+
+    0%,
+    100% {
+        opacity: 1;
+    }
+
+    50% {
+        opacity: 0.3;
+    }
+}
+
+
+/* ==================================================
+   CELULAR
+================================================== */
+
+@media (max-width: 600px) {
+
+    .start-title {
+        margin-bottom: 60px;
+    }
+
+
+    .start-title h1 {
+        font-size: 16px;
+
+        line-height: 1.8;
+    }
+
+
+    .start-title p {
+        font-size: 7px;
+    }
+
+
+    .system {
+        font-size: 8px;
+    }
+
+
+    #start {
+        min-width: 190px;
+
+        padding: 16px 25px;
+
+        font-size: 10px;
+    }
+
+
+    .press-start {
+        font-size: 6px;
+    }
+}

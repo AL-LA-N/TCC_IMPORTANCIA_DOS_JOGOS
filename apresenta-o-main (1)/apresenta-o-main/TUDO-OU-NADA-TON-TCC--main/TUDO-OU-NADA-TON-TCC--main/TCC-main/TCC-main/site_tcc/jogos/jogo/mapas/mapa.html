@@ -1,0 +1,185 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Mapa - Jogos em Ação</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Press+Start+2P&display=swap" rel="stylesheet">
+
+    <link rel="stylesheet" href="mapa.css">
+</head>
+
+<body>
+
+        <!-- =========================
+             CÉU / FUNDO
+        ========================== -->
+
+        <div class="ceu"></div>
+
+
+
+        <!-- =========================
+             TÍTULO
+        ========================== -->
+
+        <div class="titulo">
+
+            <h1 >JOGOS EM AÇÃO</h1>
+
+            <p>Mapa de fases</p>
+
+        </div>
+
+
+        <!-- =========================
+             MAPA
+        ========================== -->
+
+        <div class="mapa">
+
+            <!-- CAMINHO --
+
+            <div class="caminho"></div>
+
+
+            <! =========================
+                 FASE 1
+            ========================== -->
+
+            <div class="fase fase1" data-fase="0">
+
+                <div class="numero">1</div>
+
+                <div class="bandeira"></div>
+
+                <span>Fase 1</span>
+
+            </div>
+
+
+            <!-- =========================
+                 FASE 2
+            ========================== -->
+
+            <div class="fase fase2 bloqueada" data-fase="1">
+
+                <div class="numero">2</div>
+
+                <div class="bandeira"></div>
+
+                <span>Fase 2</span>
+
+            </div>
+
+
+            <!-- =========================
+                 FASE 3
+            ========================== -->
+
+            <div class="fase fase3 bloqueada" data-fase="2">
+
+                <div class="numero">3</div>
+
+                <div class="bandeira"></div>
+
+                <span>Fase 3</span>
+
+            </div>
+
+
+            <!-- =========================
+                 FASE 4
+            ========================== -->
+
+            <div class="fase fase4 bloqueada" data-fase="3">
+
+                <div class="numero">4</div>
+
+                <div class="bandeira"></div>
+
+                <span>Fase 4</span>
+
+            </div>
+
+
+            <!-- =========================
+                 FASE 5
+            ========================== -->
+
+            <div class="fase fase5 bloqueada" data-fase="4">
+
+                <div class="numero">5</div>
+
+                <div class="bandeira"></div>
+
+                <span>Fase 5</span>
+
+            </div>
+
+
+            <!-- =========================
+                 PERSONAGEM
+            ========================== -->
+
+            <div id="personagem">
+
+                <div class="stickman">
+
+                    <div class="cabeca"></div>
+
+                    <div class="corpo"></div>
+
+                    <div class="braco braco-esquerdo"></div>
+                    <div class="braco braco-direito"></div>
+
+                    <div class="perna perna-esquerda"></div>
+                    <div class="perna perna-direita"></div>
+
+                </div>
+
+            </div>
+
+        </div>
+        <!-- FIM DO MAPA -->
+
+
+        <!-- =========================
+             INFORMAÇÕES
+        ========================== -->
+
+        <div class="info">
+
+            <div id="fase-atual">
+                Indo para a Fase 1...
+            </div>
+
+        </div>
+
+    </div>
+    <!-- FIM DO GAME -->
+
+
+    <!-- =========================
+         JAVASCRIPT
+    ========================== -->
+
+<audio id="musicaFundo" loop>
+    <source src="MAPA.mp3" type="audio/mpeg">
+</audio>
+
+<script src="mapa.js"></script>
+<script src="musica.js"></script>
+
+
+    <script src="mapa.js"></script>
+
+    
+
+</body>
+
+</html>
